@@ -1,0 +1,9 @@
+{
+ "generatedAt": "2026-12-19T15:37:08+00:00",
+ "stations": 5286,
+ "tiles": 270,
+ "sources": [
+  "https://aviationweather.gov/data/cache/metars.cache.csv.gz",
+  "https://api.open-meteo.com/data/ecmwf_ifs025/static/meta.json"
+ ]
+}
