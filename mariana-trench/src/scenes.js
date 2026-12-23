@@ -113,7 +113,7 @@ function twilight() {
     shot(cam, [[0, 0, .6, 0, 9, -.9, .2], [4, 1.2, -.7, .2, 10, -2, .2], [7.5, 2, -7, .5, 13, -10, 1], [11, 1, -14, 1, 13, -15.5, .5], [17, 0, -20, 1.5, 13, -22.5, -1]], t, 50, .05);
     J.forEach(({ j, p, o }, i) => { const f = t * 2.1 + o.seed * 1.7; j.position.set(p[0] + Math.sin(t * .2 + i) * .25, p[1] + t * .22 + .10 * Math.sin(f - .9), p[2]); });
     const q = t - 11.5; w.position.set(14.0 + q * .15, -15.8 - q * 1.05, -2.2 + q * 1.75); w.rotation.set(0, -Math.PI / 2 - .30, -.40, 'YXZ');
-    sb.position.set(21.5, -9.8 - (t - 8) * 1.1, 7.0); sb.rotation.set(0, 2.55, -.12); const L = lamp(sb); if (t > 6.5) spot(L.p, L.d, [6, 6.6, 7], .97, .9, false);
+    sb.position.set(21.5, -9.8 - (t - 8) * 1.1, 7.0); sb.rotation.set(0, 2.55, -.12); const L = lamp(sb); const on = ss(6.5, 8, t); if (on > 0) spot(L.p, L.d, [6 * on, 6.6 * on, 7 * on], .97, .9, false);
     return s;
   };
 }
