@@ -1,0 +1,3 @@
+{ "name": "mariana-trench-film", "private": true, "type": "module",
+  "scripts": { "render": "node render.mjs", "audio": "python3 audio.py", "film": "bash build.sh" },
+  "dependencies": { "three": "0.170.0" } }
