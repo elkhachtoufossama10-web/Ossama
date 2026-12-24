@@ -15,3 +15,5 @@ Rebuild (Blender 5.3, Python with numpy and Pillow with raqm, ffmpeg):
 Frames render at 810x1440 and are scaled to 1080x1920.
 
 `*_voice.mp4` add a synthetic Saudi voice-over (edge-tts, `ar-SA-HamedNeural`). `voice/` keeps the lines and the scripts that made and mixed them; their paths point at the working folder used at the time.
+
+`ads/explain1_problem.mp4` and `ads/explain2_product.mp4` (27-28 s) are voice-led explainers with no captions. `voice/say.sh` makes the lines; `python explain.py frames voice/l out.mp4 1` (or `2`) slows each shot to its line and mixes the sound (needs opencv).

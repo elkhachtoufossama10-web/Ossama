@@ -2,8 +2,9 @@
 import numpy as np, sys, os, glob
 from PIL import Image
 from scipy.ndimage import gaussian_filter as G
-def finish(p, W=1080, H=1920):
-    n = os.path.basename(p); shot, k = n[0], int(n[2:6]); im = Image.open(p).convert('RGB').resize((W, H), Image.LANCZOS); a = np.asarray(im, np.float32) / 255; night = shot in 'ac'; r = np.random.default_rng(k * 7 + ord(shot))
+def finish(p): n = os.path.basename(p); return grade(Image.open(p).convert('RGB'), n[0], int(n[2:6]), int(n[2:6]) * 7 + ord(n[0]))
+def grade(im, shot, k, seed, W=1080, H=1920):
+    im = im.resize((W, H), Image.LANCZOS); a = np.asarray(im, np.float32) / 255; night = shot in 'ac'; r = np.random.default_rng(seed)
     a = a * np.array([.985, 1., 1.03] if night else [.995, 1., 1.02], np.float32); b = G(np.clip(a - .80, 0, 1)[::4, ::4], (14, 14, 0)); b = np.asarray(Image.fromarray((np.clip(b * 2, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32) / 510; a = a + b * (.9 if night else .35)
     if shot == 'c': u = np.clip((k - 38) / 22, 0, 1); a = a * (1 + 1.05 * u * u * (3 - 2 * u)); a = a / (1 + .12 * a * u)      # the phone opens up once the light is gone
     l = a @ np.array([.3, .59, .11], np.float32); s = l - G(l, 1.3); a = a + np.clip(s, -.06, .06)[..., None] * .75
