@@ -6,7 +6,7 @@ src, out = sys.argv[1:3]; FPS, SR = 24, 48000; os.makedirs(out, exist_ok=True); 
 # shot, first, last (exclusive), [(from, to, caption)] with times in frames of the cut
 ADS = dict(
   ad1_gap=[('a', 0, 60, [(3, 30, 'شايف الفتحة\nاللي تحت الباب؟'), (30, 60, 'منها يدخل\nالغبار والحشرات')]), ('b', 0, 84, [(6, 44, 'ركّبها تحت الباب'), (44, 84, 'بدون لصق\nوبدون مسامير')]), ('c', 0, 78, [(4, 42, 'سكّر الباب…'), (50, 78, 'وتسكّرت الفتحة')])],
-  ad2_noglue=[('b', 6, 74, [(0, 34, 'ثانيتين\nوتركب'), (34, 68, 'بدون لصق\nوبدون مسامير')]), ('d', 0, 54, [(4, 54, 'فوم من جوّا\nوجلد صناعي من برّا')]), ('e', 0, 66, [(4, 62, 'تتحرك مع الباب')]), ('c', 34, 78, [(16, 44, 'اطلبها الحين')])])
+  ad2_noglue=[('b', 6, 74, [(0, 34, 'ثانيتين\nوتركب'), (34, 68, 'بدون لصق\nوبدون مسامير')]), ('d', 0, 54, [(4, 54, 'فوم من جوّا\nوجلد صناعي من برّا')]), ('e', 0, 66, [(3, 40, 'تتحرك مع الباب'), (40, 66, 'اطلبها الحين')])])
 ease = lambda x: (lambda x: x * x * x * (x * (6 * x - 15) + 10))(np.clip(x, 0, 1)); rng = np.random.default_rng(4)
 def band(n, lo, hi): return sosfilt(butter(2, (lo, hi), 'band', fs=SR, output='sos'), rng.standard_normal(n))
 def env(f): return np.interp(np.arange(SR // FPS * len(f)) / (SR / FPS), np.arange(len(f)), f)
