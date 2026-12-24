@@ -2,7 +2,7 @@
 import bpy, numpy as np, os, fox, time
 def reset(W=1280, H=720, spp=20):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; r = sc.render; r.engine = 'CYCLES'; c = sc.cycles; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .03; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'
-    c.max_bounces = 5; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 4; c.transparent_max_bounces = 6; c.sample_clamp_indirect = 4; c.caustics_reflective = c.caustics_refractive = False
+    c.max_bounces = 3; c.diffuse_bounces = 2; c.glossy_bounces = 1; c.transmission_bounces = 1; c.transparent_max_bounces = 6; c.sample_clamp_indirect = 4; c.caustics_reflective = c.caustics_refractive = False
     r.resolution_x = W; r.resolution_y = H; r.use_persistent_data = True; sc.cycles_curves.shape = 'RIBBONS'; sc.view_settings.view_transform = 'Raw'; r.film_transparent = False
     i = r.image_settings
     if hasattr(i, 'media_type'): i.media_type = 'MULTI_LAYER_IMAGE'

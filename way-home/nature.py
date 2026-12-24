@@ -21,7 +21,7 @@ def nz(N, L, scale, detail=4, rough=.55, co=None): t = N.new('ShaderNodeTexNoise
 def m_snow(sc=1.):
     def b(nt, N, p, L):
         g = N.new('ShaderNodeNewGeometry').outputs['Position']; p.inputs['Base Color'].default_value = (.84, .885, .95, 1); p.inputs['Roughness'].default_value = .5; p.inputs['Specular IOR Level'].default_value = .35
-        p.inputs['Subsurface Weight'].default_value = .35; p.inputs['Subsurface Radius'].default_value = (.35, .6, 1.); p.inputs['Subsurface Scale'].default_value = .12
+        p.inputs['Subsurface Weight'].default_value = 0; p.inputs['Subsurface Radius'].default_value = (.35, .6, 1.); p.inputs['Subsurface Scale'].default_value = .12
         b1 = N.new('ShaderNodeBump'); b1.inputs['Strength'].default_value = .45; b1.inputs['Distance'].default_value = .035 * sc; L(nz(N, L, 9 / sc, 5, .6, g), b1.inputs['Height']); b2 = N.new('ShaderNodeBump'); b2.inputs['Strength'].default_value = .5; b2.inputs['Distance'].default_value = .008 * sc; L(nz(N, L, 70 / sc, 2, .5, g), b2.inputs['Height']); L(b1.outputs[0], b2.inputs['Normal']); L(b2.outputs[0], p.inputs['Normal'])
     return b
 def m_mount(nt, N, p, L):

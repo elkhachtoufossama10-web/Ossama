@@ -8,7 +8,7 @@ def root(x, y, H, yaw=0, sink=.13, pitch=None):
 def hills(a=1.2, b=.25, seed=0): return lambda x, y: a * (N.fbm(x * .055 + 3, y * .055, 3, seed) - .45) * 2 + b * (N.fbm(x * .3, y * .3, 2, seed + 5) - .37)
 sway = lambda t, k: np.array([N.fbm(np.array([t * .35 + k]), np.array([i * 9.1]), 3, 77)[0] - .44 for i in range(3)])
 class Base:
-    dur = 5; spp = 16; hairs = 170000; ex = 1.; ap = None; haze = (0, (1, 1, 1), (1, 1, 1)); sd = (0, 1, .1); rate = 1.85; x0 = 0; fin = {}; flakes = None; sink = .13
+    dur = 5; spp = 8; hairs = 170000; ex = 1.; ap = None; haze = (0, (1, 1, 1), (1, 1, 1)); sd = (0, 1, .1); rate = 1.85; x0 = 0; fin = {}; flakes = None; sink = .13
     def snow(s): return S.mat('snow', N.m_snow())
     def phase(s, t): return s.rate * t
     def xpos(s, t): return s.x0 + fox.STRIDE * s.phase(t)
@@ -17,7 +17,7 @@ class Base:
     def post(s, img, z, cam, pc, t): pass
     def words(s, im, t): return im
 class A(Base):   # dusk valley
-    dur = 5; hairs = 60000; spp = 12; x0 = -8.; rate = 1.55; sd = (-.40, 1, .135); ex = 1.0; haze = (.0007, (.34, .36, .56), (1.2, .56, .34)); flakes = dict(n=2600, wind=(-.5, 0, -.8), col=(1.1, .8, .65), size=.010)
+    dur = 5; hairs = 60000; spp = 8; x0 = -8.; rate = 1.55; sd = (-.40, 1, .135); ex = 1.0; haze = (.0007, (.34, .36, .56), (1.2, .56, .34)); flakes = dict(n=2600, wind=(-.5, 0, -.8), col=(1.1, .8, .65), size=.010)
     def build(s, sc):
         h0 = hills(1.4, .3, 1); s.H = H = lambda x, y: h0(x, y) * ss(-30, 0, np.abs(y) * 0 + 1) - .8 * ss(10, 60, y) * 2 ; m = s.snow(); N.ground(H, m, (-90, 90, -30, 190), .30, (-19, 13, -1)); s.tr = N.Trail(H, -19, 13, m); N.mountains(S.mat('mt', N.m_mount), 3, -20, 150, 260, 2300, (20, 160), 520.)
         pts = N.scatter(230, (-80, 80, 14, 150), lambda x, y, r: abs(x + 2 + .40 * y) > 11 + y * .12, 3, .55, 1.15) + [(-13.5, 5.5, .62), (-17, 9, .9), (12.5, 7.5, .8), (15.5, 11, 1.05), (9.8, 13, .5)]; N.forest(H, pts, 1)
@@ -27,7 +27,7 @@ class A(Base):   # dusk valley
     def post(s, img, z, cam, pc, t): P.spray(img, z, cam, s.L3, s.phase(t), s.rate, (1.2, .75, .5))
     def words(s, im, t): a = ss(1.0, 2.1, t) * (1 - ss(4.2, 4.9, t)); return P.text(im, 'THE WAY HOME', (960, 250), 74, a, '/usr/share/fonts/opentype/inter/InterDisplay-Light.otf', track=26)
 class B(Base):   # trotting through golden forest
-    dur = 4.5; spp = 12; x0 = -7; rate = 1.85; sd = (.90, -.12, .30); ex = .98; ap = 2.4; edge = 9; haze = (.0042, (.46, .47, .60), (1.5, .9, .55)); flakes = dict(n=3000, wind=(-.6, .1, -.7), col=(1.5, 1.1, .8), size=.010)
+    dur = 4.5; spp = 8; x0 = -7; rate = 1.85; sd = (.90, -.12, .30); ex = .98; ap = 2.4; edge = 9; haze = (.0042, (.46, .47, .60), (1.5, .9, .55)); flakes = dict(n=3000, wind=(-.6, .1, -.7), col=(1.5, 1.1, .8), size=.010)
     def build(s, sc):
         s.H = H = hills(.7, .22, 4); m = s.snow(); N.ground(H, m, (-45, 60, -14, 90), .26, (-18, 17, 0)); s.tr = N.Trail(H, -18, 17, m)
         pts = N.scatter(150, (-42, 60, 9, 80), lambda x, y, r: True, 8, .45, 1.2); N.forest(H, pts, 5)
@@ -38,7 +38,7 @@ class B(Base):   # trotting through golden forest
     def post(s, img, z, cam, pc, t): P.spray(img, z, cam, s.L3, s.phase(t), s.rate, (1.7, 1.2, .8), 34)
 def noseat(o, root_, X): M = root_ @ X['hed']; return M[:3, :3] @ np.array([1.40, 0, 1.38]) + M[:3, 3]
 class C(Base):   # close-up under the first green light
-    dur = 4.5; hairs = 170000; spp = 14; sd = (.2, 1, .5); ex = 3.3; ap = 2.2; haze = (.003, (.015, .035, .06), (.015, .045, .055)); flakes = dict(n=2600, wind=(.15, .1, -.45), col=(.30, .42, .50), size=.009)
+    dur = 4.5; hairs = 170000; spp = 9; sd = (.2, 1, .5); ex = 3.3; ap = 2.2; haze = (.003, (.015, .035, .06), (.015, .045, .055)); flakes = dict(n=2600, wind=(.15, .1, -.45), col=(.30, .42, .50), size=.009)
     def pose(s, t): look_ = ss(1.5, 2.7, t); b = .5 + .5 * np.sin(t * 4.2); return fox.gait(.03, 0, head=(-.22 + .30 * look_, .10 - .26 * look_, .06 * look_), ears=(.35 * ss(.7, .85, t) * (1 - ss(1.1, 1.4, t)) + .02 * np.sin(t * 3), -.05), breathe=b, neck=-.08 * look_)[0]
     def build(s, sc):
         s.H = H = hills(.5, .1, 9); m = s.snow(); N.ground(H, m, (-40, 50, -40, 60), .5); N.forest(H, N.scatter(70, (-45, 10, -30, 50), lambda x, y, r: np.hypot(x, y) > 9 and x < -2, 6, .5, 1.1), 9); S.world(sc, N.sky_aurora(0, gain=1.2), 1.5); S.sun(sc, (-.75, .55, .55), (.35, 1., .62), 1.5, .3); S.sun(sc, (.8, -.75, .55), (.45, .62, 1.), .30, .3); s.f = S.Fox(s.hairs); s.R = root(0, 0, H, 0, .1)
@@ -47,14 +47,14 @@ class C(Base):   # close-up under the first green light
         return (3.0 - t * .05, -1.42, 1.40) + sway(t, 5) * .035, (1.00, -.02, 1.47 + .05 * ss(1.6, 3, t)), 60
     def post(s, img, z, cam, pc, t): P.breath(img, z, cam, lambda q: noseat(0, s.R, s.pose(q)), lambda q: (s.R @ s.pose(q)['hed'])[:3, 0], t + .6, (.16, .24, .27), 1.7)
 class D(Base):   # aurora over the frozen lake
-    dur = 5; hairs = 90000; spp = 14; ex = 2.5; haze = (.0009, (.012, .035, .050), (.012, .06, .05)); flakes = dict(n=1300, wind=(.1, 0, -.35), col=(.22, .32, .36), size=.008)
+    dur = 5; hairs = 90000; spp = 9; ex = 2.5; haze = (.0009, (.012, .035, .050), (.012, .06, .05)); flakes = dict(n=1300, wind=(.1, 0, -.35), col=(.22, .32, .36), size=.008)
     def build(s, sc):
         s.H = H = lambda x, y: hills(.6, .15, 12)(x, y) * .6 + 1.15 * ss(6.5, .5, y) - .55 + .0 * x; m = s.snow(); N.ground(H, m, (-60, 60, -20, 14), .20); g = 900; S.mesh('ice', [[-g, 2, 0], [g, 2, 0], [g, 260, 0], [-g, 260, 0]], [[0, 1, 2, 3]], S.mat('ice', N.m_ice)); N.mountains(S.mat('mt', N.m_mount), 11, -8, 150, 280, 2200, (15, 165), 560.); pts = [(x, y, z) for x, y, z in N.scatter(170, (-170, 170, 205, 250), lambda x, y, r: True, 4, .45, .95)] + [(-10, 1.5, .8), (-13.5, 3.5, 1.05), (11.5, 2.5, .95), (15, .5, .7), (-17, .5, .8)]; N.forest(lambda x, y: np.where(y > 100, 0, H(x, y)), pts, 11)
         S.world(sc, N.sky_aurora(0), 1.3); S.sun(sc, (-.3, .8, .75), (.40, 1., .62), .65, .4); s.f = S.Fox(s.hairs); s.R = root(-.2, 0, H, 1.05, .08); s.sc = sc
     def frame(s, t):
         S.world(s.sc, N.sky_aurora(t * 2.2, gain=1.25), 1.3); X, _ = fox.gait(.02, 0, head=(.30 * np.sin(t * .5) - .1, -.20, 0), ears=(.04 * np.sin(t * 2), 0), tail=(.5 * np.sin(t * 1.0), .15), breathe=np.sin(t * 4)); s.f.pose(X, s.R, lambda q: .10 * np.sin(q[..., :1] * 7 + t * 3)); h = float(s.H(np.array([0.]), np.array([-7.]))[0]); return (.9 - t * .10, -7.0 + t * .10, h + .62) + sway(t, 7) * .05, (.35, 6, h + 3.05), 24
 class E(Base):   # storm
-    dur = 4.5; x0 = -8; rate = 1.25; hairs = 90000; spp = 12; ex = 1.25; ap = 4; sd = (0, 1, .4); haze = (.062, (.30, .37, .46), (.34, .41, .50)); flakes = dict(n=11000, wind=(-3.5, 8.5, -1.6), col=(.62, .70, .80), size=.013, amp=1.2, box=20.); sink = .30
+    dur = 4.5; x0 = -8; rate = 1.25; hairs = 90000; spp = 8; ex = 1.25; ap = 4; sd = (0, 1, .4); haze = (.062, (.30, .37, .46), (.34, .41, .50)); flakes = dict(n=11000, wind=(-3.5, 8.5, -1.6), col=(.62, .70, .80), size=.013, amp=1.2, box=20.); sink = .30
     def build(s, sc):
         s.H = H = hills(.9, .3, 15); m = s.snow(); N.ground(H, m, (-45, 40, -30, 40), .26, (-17, 6, -4)); s.tr = N.Trail(H, -17, 6, m); N.forest(H, N.scatter(60, (-50, 0, -30, 30), lambda x, y, r: abs(y) > 5.5, 5, .5, 1.1), 13, load=1.2); x, y, z = N.dirs(512); u = np.clip(z, -.1, 1)[..., None]; S.world(sc, np.array([.30, .37, .46]) * (1 + .5 * u), 1.); S.sun(sc, (-.4, .6, .8), (.8, .9, 1.), .5, .8); s.f = S.Fox(s.hairs, tint=(.95, .97, 1.0)); s.L, s.L3 = s.lands(H, -5)
     def frame(s, t):
@@ -64,7 +64,7 @@ class E(Base):   # storm
         P.spray(img, z, cam, s.L3, s.phase(t), s.rate, (.7, .78, .88), 40)
         Y, X = np.mgrid[0:P.FH, 0:P.FW]; n = N.fbm(X * .0022 + t * 2.3, Y * .0050 - t * .5, 5, 4); n2 = N.fbm(X * .0045 + t * 4.1, Y * .011 - t * .9, 4, 14); k = (.55 * ss(.40, .75, n) + .30 * ss(.45, .8, n2))[..., None]; img[:] = img * (1 - k * .42) + np.array([.46, .54, .64]) * k * .42
 class F(Base):   # sunrise ridge, reunion
-    dur = 6.5; spp = 12; hairs = 120000; ex = .92; ap = 5.6; sd = (.10, 1, .125); haze = (.00042, (.46, .42, .64), (1.6, .78, .42)); flakes = dict(n=900, wind=(-.5, 0, -.35), col=(1.8, 1.2, .7), size=.008); T1 = 4.3; END = 1.5; gap = 2.86
+    dur = 6.5; spp = 8; hairs = 120000; ex = .92; ap = 5.6; sd = (.10, 1, .125); haze = (.00042, (.46, .42, .64), (1.6, .78, .42)); flakes = dict(n=900, wind=(-.5, 0, -.35), col=(1.8, 1.2, .7), size=.008); T1 = 4.3; END = 1.5; gap = 2.86
     def phase(s, t): r = 1.5; T = s.T1; q = r * min(t, T - 1.4); u = np.clip((t - (T - 1.4)) / 1.4, 0, 1); q += r * 1.4 * (u - u ** 3 + u ** 4 / 2); return q
     def build(s, sc):
         s.x0 = -.6 - fox.STRIDE * s.phase(s.dur); s.H = H = lambda x, y: .28 * (N.fbm(x * .25, y * .25 + 7, 3, 3) - .45) - .020 * np.abs(y - .3) ** 2.1 - .9 * ss(1.5, 9, np.abs(y)); m = s.snow(); N.ground(H, m, (-60, 60, -26, 26), .22, (-14, 9, 0)); s.tr = N.Trail(H, -14, 9, m); N.mountains(S.mat('mt', N.m_mount), 21, -230, 300, 300, 2900, (5, 175), 1000., low=.10)
