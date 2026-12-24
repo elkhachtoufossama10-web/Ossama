@@ -3,7 +3,7 @@
 import bpy, bmesh, sys, os, math, random
 from mathutils import Vector, Matrix
 W, H, T, GAP, R = .82, 2.05, .042, .022, .026           # door width, height, thickness, floor gap, tube radius
-FPS = 24; SHOTS = dict(a=60, b=84, c=78, d=54, e=66)                # frames per shot
+FPS = 24; SHOTS = dict(a=60, b=84, c=78, d=54, e=66, r=200)     # r = shot a with cockroaches, camera locked off                # frames per shot
 sc = bpy.context.scene
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 
@@ -202,6 +202,69 @@ def pose_ant(A, x, y, head, ph):
         side = 1 if k % 2 else -1; w = .0003 * math.sin(ph * .7 + k)
         for q, c in zip(cu.splines[k].points, ((.0019, side * .0003, .0016), (.0026, side * .0010, .0022), (.0033 + w, side * .0013, .0017 + w), (.0040 + w, side * .0015 + w, .0012))): q.co = (*c, 1)
 
+# cockroaches (about 34 mm long, x forward): lofted wings and shield, spined legs that stay planted while the body moves over them
+MM = .00115
+def shell(name, prof, mat, par, wing=0, n=36):                            # prof: (x, half width, z of the rim, height)
+    bm = bmesh.new(); rows = []
+    for x, w, z, h in prof:
+        r = []
+        for i in range(n + 1):
+            u = -1 + 2 * i / n; q = max(0, 1 - abs(u) ** 2.3) ** .62; r.append(bm.verts.new((x * MM, u * w * MM, (z + h * q - (wing * .30 * math.exp(-(u * w / .28) ** 2))) * MM)))
+        rows.append(r)
+    for a, b in zip(rows, rows[1:]):
+        for i in range(n): bm.faces.new((a[i], a[i + 1], b[i + 1], b[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return obj(name, bm, mat, True, par)
+def roach_mats():
+    n = N('wing'); x, y, z = n('ShaderNodeSeparateXYZ', {0: n.co}).outputs[:3]; ay = n.math('ABSOLUTE', y)
+    fan = n.math('ADD', n.math('MULTIPLY', ay, 5200.), n.math('MULTIPLY', x, 900.)); vein = n.math('POWER', n.math('ABSOLUTE', n.math('SINE', fan)), 6); c = n.mix(n.noise(260, 4), rgb(.085, .024, .007), rgb(.17, .058, .017)); c = n.mix(n.math('MULTIPLY', vein, .35), c, rgb(.035, .010, .004))
+    M['wing'] = n.p(Base_Color=c, Roughness=.27, Normal=n.bump(vein, .35, .00010), Coat_Weight=.5, Coat_Roughness=.16)
+    n = N('shield'); x, y, z = n('ShaderNodeSeparateXYZ', {0: n.co}).outputs[:3]; ex = n.math('DIVIDE', n.math('SUBTRACT', x, .0102), .0035); ey = n.math('DIVIDE', y, .0043); d = n.math('ADD', n.math('ADD', n.math('MULTIPLY', ex, ex), n.math('MULTIPLY', ey, ey)), n.math('MULTIPLY', n.math('SUBTRACT', n.noise(420, 3), .5), .5))
+    M['shield'] = n.p(Base_Color=n.mix(n.rng(d, .45, .85), rgb(.045, .013, .005), rgb(.17, .070, .024)), Roughness=.22, Coat_Weight=.6, Coat_Roughness=.12)
+    M['roach'] = plain('roach', (.075, .022, .008), .34); M['eye'] = plain('eye', (.004, .003, .003), .12)
+roach_mats()
+def curve(name, n, k, bev, par, radii):
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = bev; cu.bevel_resolution = 3; cu.use_fill_caps = True; cu.materials.append(M['roach'])
+    for _ in range(n):
+        s_ = cu.splines.new('POLY'); s_.points.add(k - 1); s_.use_smooth = True
+        for q, r in zip(s_.points, radii): q.radius = r
+    o = bpy.data.objects.new(name, cu); sc.collection.objects.link(o); o.parent = par; return cu
+def roach(i):
+    e = bpy.data.objects.new('roach%d' % i, None); sc.collection.objects.link(e)
+    lerp = lambda tab, x: next((a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) for a, b in zip(tab, tab[1:]) if a[0] <= x <= b[0]), tab[-1][1])
+    W_ = [(-17, .5), (-16.5, 1.7), (-15, 3.0), (-11, 4.6), (-5, 5.4), (1, 5.3), (6, 4.6), (8.4, 3.9)]; prof = [(x, lerp(W_, x), 2.1 + .02 * (x + 17), 1.5 + 1.0 * math.sin(math.pi * min(1, (x + 17.6) / 30))) for x in [-17 + 25.4 * j / 40 for j in range(41)]]
+    shell('wings', prof, 'wing', e, 1); P_ = [(6.4, 3.6), (7.0, 4.6), (8.2, 5.2), (10, 5.1), (12, 4.2), (13.3, 2.8), (14, 1.0)]; shell('shield', [(x, lerp(P_, x), 2.5 - .05 * (x - 6), 2.1 * math.sin(math.pi * min(1, .28 + (14 - x) / 11)) + .15) for x in [6.4 + 7.6 * j / 24 for j in range(25)]], 'shield', e)
+    bm = bmesh.new()
+    for x, y, z, a, b, c in ((-4, 0, 2.3, 12.2, 4.5, 1.5), (7, 0, 2.2, 5.5, 3.6, 1.5), (13.6, 0, 2.2, 1.7, 1.75, 1.7)): bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=16, radius=1, matrix=Matrix.Translation(Vector((x, y, z)) * MM) @ Matrix.Diagonal((a * MM, b * MM, c * MM, 1)))
+    obj('belly', bm, 'roach', True, e); bm = bmesh.new()
+    for s_ in (-1, 1): bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=1, matrix=Matrix.Translation(Vector((14.3, s_ * 1.25, 2.6)) * MM) @ Matrix.Diagonal((.6 * MM, .6 * MM, .85 * MM, 1)))
+    obj('eyes', bm, 'eye', True, e)
+    return dict(e=e, legs=curve('legs', 6, 7, .00055, e, (1.15, 1.25, .95, .62, .45, .26, .16)), spines=curve('spines', 60, 2, .000075, e, (1, .25)), feel=curve('feelers', 2, 22, .000135, e, [1.5 - 1.1 * j / 21 for j in range(22)]), cerci=curve('cerci', 2, 4, .00026, e, (1, .9, .6, .2)))
+ROACH = []
+HIP = ((9.0, 2.0), (4.5, 2.4), (0.5, 2.4)); HOME = ((17.0, 8.5), (4.5, 14.5), (-15.5, 12.5)); KNEE = (6.0, 6.4, 6.8)
+def pose_roach(A, path, st, ph):                                          # path: way points (x, y) in metres; st(t) = distance run in mm
+    e = A['e']; t, s0 = st; pts = [Vector(p) for p in path]
+    def at(s):
+        s *= MM; k = 0
+        while k < len(pts) - 2 and s > (pts[k + 1] - pts[k]).length: s -= (pts[k + 1] - pts[k]).length; k += 1
+        return pts[k] + (pts[k + 1] - pts[k]).normalized() * s
+    def frame(s): q = sum((at(s + d) for d in (-9, -4, 0, 4, 9)), Vector((0, 0))) / 5; d = at(s + 15) - at(s - 15); return q, math.atan2(d.y, d.x) + .05 * math.sin(s * .21 + ph)
+    p, h = frame(s0); e.location = (p.x, p.y, (.25 + .12 * math.sin(s0 * .6)) * MM); e.rotation_euler = (0, 0, h); inv = Matrix.Rotation(-h, 2); STR = 19.; sp = 0
+    def foot(k, side, c): q, a = frame(c); return q + Matrix.Rotation(a, 2) @ (Vector((HOME[k][0], side * HOME[k][1])) * MM)
+    for j in range(6):
+        k, side = j // 2, 1 if j % 2 else -1; f = s0 / STR + (.5 if (k + j) % 2 else 0) + .07 * k; n = math.floor(f); u = f - n; off = f - s0 / STR; mid = lambda n: (n + .28 - off) * STR
+        v = ease((u - .56) / .44); F = foot(k, side, mid(n)).lerp(foot(k, side, mid(n + 1)), v); lift = 3.0 * math.sin(math.pi * v); L = inv @ (F - p) / MM; hx, hy = HIP[k][0], side * HIP[k][1]
+        d = Vector((L.x - hx, L.y - hy)); K = Vector((hx + d.x * .40 + (1.2 if k == 0 else -.6), hy + d.y * .46, KNEE[k] - .35 * abs(d.length - 12) * .3 + lift * .4)); an = Vector((hx + d.x * .80, hy + d.y * .80, 1.0 + lift)); H_ = Vector((hx, hy, 2.0)); to = Vector((L.x, L.y, .18 + lift * .8))
+        P = [H_, H_.lerp(K, .5) + Vector((0, 0, .35)), K, K.lerp(an, .5) + Vector((0, 0, .15)), an, an.lerp(to, .5) - Vector((0, 0, .25)), to]
+        for q, c in zip(A['legs'].splines[j].points, P): q.co = (*(c * MM), 1)
+        ax = (an - K).normalized(); sd = ax.cross(Vector((0, 0, 1))).normalized(); r = random.Random(j)
+        for m in range(10): b = K.lerp(an, .12 + .085 * m); g = (sd * (1 if m % 2 else -1) * .8 + ax * .75 + Vector((0, 0, r.uniform(-.3, .2)))).normalized() * r.uniform(1.0, 1.5); a_, b_ = A['spines'].splines[sp].points; a_.co = (*(b * MM), 1); b_.co = (*((b + g) * MM), 1); sp += 1
+    for m, side in enumerate((-1, 1)):
+        q = Vector((14.9, side * .9, 2.9)); a = side * (.40 + .20 * math.sin(t * 5.1 + ph + m * 2) + .08 * math.sin(t * 13 + m)); up = .30 + .16 * math.sin(t * 4.3 + ph * 2 + m * 1.7)
+        for i, c in enumerate(A['feel'].splines[m].points):
+            c.co = (*(q * MM), 1); a += side * .030 * math.sin(t * 3.7 + i * .16 + m + ph); up -= .030; q = q + Vector((math.cos(a) * math.cos(up), math.sin(a) * math.cos(up), math.sin(up))) * 1.65; q.z = max(q.z, .35)
+        for c, x in zip(A['cerci'].splines[m].points, ((-13.5, 1.6, 2.2), (-15.5, 2.6, 2.3), (-17.3, 3.4, 2.5), (-18.6, 3.9, 2.7))): c.co = (x[0] * MM, side * x[1] * MM, x[2] * MM, 1)
+def run(t, *seg): return sum(d * ease((t - a) / (b - a)) for a, b, d in seg)   # bursts and stops: (start, end, mm)
+
 # ---------- light and camera
 def area(name, loc, size, col, spread=180):
     l = bpy.data.lights.new(name, 'AREA'); l.shape = 'DISK'; l.size = size; l.color = col; l.spread = math.radians(spread); o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.location = loc; return l
@@ -209,6 +272,7 @@ hall = [area('hall%d' % i, (x, -.95, Z - .012), .11, (1, .92, .82), 150) for i, 
 room = [area('room%d' % i, p, .55, (1, .965, .91)) for i, p in enumerate(((.5, 1.7, Z - .02),))]; low = area('lamp', (.9, 2.5, .75), .30, (1, .95, .88)); low.id_data and None
 bpy.data.objects['lamp'].rotation_euler = (math.radians(-90), 0, 0)
 win = area('win', (1.55, 1.75, 1.45), .9, (.93, .97, 1)); bpy.data.objects['win'].rotation_euler = (math.radians(58), 0, math.radians(125))
+fill = area('fill', (.30, -.62, .42), .30, (1, .95, .88)); bpy.data.objects['fill'].rotation_euler = (math.radians(58), 0, math.radians(-14)); fill.energy = 0      # soft hallway light on the cockroaches' backs
 wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[1].default_value = 0
 cd = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 36; cd.clip_start = .01; cd.dof.use_dof = True
 def ease(x): x = min(1, max(0, x)); return x * x * x * (x * (6 * x - 15) + 10)
@@ -219,17 +283,27 @@ def shake(t, seed, k=1):                                                   # han
 def look(pos, tgt, t, seed, k=1, lens=31, focus=None, fst=5.6):
     s = shake(t, seed, k); p = Vector(pos) + Vector(s[:3]) * .0032; q = Vector(tgt); d = (q - p).normalized(); cam.matrix_world = Matrix.Translation(p) @ (d.to_track_quat('-Z', 'Y').to_matrix() @ Matrix.Rotation(s[3] * .0042, 3, 'X') @ Matrix.Rotation(s[4] * .0042, 3, 'Y') @ Matrix.Rotation(s[5] * .006, 3, 'Z')).to_4x4(); cd.lens = lens; cd.dof.aperture_fstop = fst; cd.dof.focus_distance = focus or (q - p).length
 def pose(shot, fr):
-    t = fr / FPS; n = SHOTS[shot]; u = fr / (n - 1); vis = shot == 'a'
-    for o in (grit, motes, fibo): o.hide_render = not vis
+    t = fr / FPS; n = SHOTS[shot]; u = fr / (n - 1); vis = shot == 'a'; night = shot in 'ar'
+    for o in (grit, motes, fibo): o.hide_render = not night
+    if shot == 'r': motes.hide_render = True
+    if shot == 'r' and not ROACH: ROACH.extend(roach(i) for i in range(3))
+    for A in ROACH:
+        for c in A['e'].children: c.hide_render = shot != 'r' or bool(os.environ.get('EMPTY'))
     for e, _ in ants:
         for c in e.children: c.hide_render = not vis
-    seal.location = (0, 0, 0); hide = shot == 'a'
+    seal.location = (0, 0, 0); hide = night
     for c in seal.children: c.hide_render = hide
     for l in hall: l.energy = 7 if shot in 'bde' else 2.6
     room[0].energy = 330 if shot not in 'bde' else 45; low.energy = 45 if shot not in 'bde' else 0; win.energy = 0 if shot not in 'bde' else 95; ang = 0
+    fill.energy = 0
     if shot == 'a':
         look((.60 - .04 * u, -.47 + .05 * u, .105 - .012 * u), (.43, .0, .036), t, 3, .8); sc.view_settings.exposure = .75
         motes.location = (.012 * t, -.010 * t, .002 * math.sin(t)); pose_ant(ants[0], .47 - .004 * t, .035 - .042 * t, -math.pi / 2 - .1 + .18 * math.sin(t * 2.1), t * 34); pose_ant(ants[1], .385 + .006 * t, .012 - .040 * t, -math.pi / 2 + .15 * math.sin(t * 1.7 + 1), t * 31); pose_ant(ants[2], .455 + .010 * t, -.045 - .034 * t, -math.pi / 2 + .28 + .15 * math.sin(t * 2.4), t * 29); pose_ant(ants[3], .425 - .012 * t, .070 - .045 * t, -math.pi / 2 - .25 + .15 * math.sin(t * 2 + 2), t * 36)
+    if shot == 'r':
+        look((.50, -.285, .152), (.445, -.058, .004), 0, 3, 0, 39, fst=8); sc.view_settings.exposure = .75; hall[0].energy = hall[1].energy = 3.4; fill.energy = .13
+        pose_roach(ROACH[0], ((.470, .090), (.466, .0), (.440, -.060), (.425, -.10), (.47, -.22), (.48, -.50)), (t, 30 + run(t, (.10, .80, 98), (2.5, 2.8, 12), (4.1, 5.0, 250))), 0.)
+        pose_roach(ROACH[1], ((.395, .110), (.400, .0), (.385, -.035), (.40, -.085), (.33, -.13), (.10, -.16)), (t, 40 + run(t, (1.5, 1.75, 14), (2.0, 2.6, 72), (4.9, 5.2, 22), (6.6, 7.5, 200))), 2.)
+        pose_roach(ROACH[2], ((.505, .130), (.502, .0), (.490, -.045), (.455, -.10), (.44, -.40)), (t, 30 + run(t, (3.2, 3.6, 42), (5.4, 6.1, 80), (7.1, 7.4, 16))), 4.)
     if shot == 'b':
         ang = 82; s = 1 - ease((fr - 4) / 58); seal.location = (.86 * s, .0012 * math.sin(t * 9) * (s > .001), 0); a = math.radians(ang); loc = lambda x, y, z: (x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a), z)
         look(loc(1.34 - .05 * u, -.33, .36 - .02 * u), loc(.70, -.01, .115), t, 8, 1.1, 30); sc.view_settings.exposure = -.6
