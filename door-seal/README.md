@@ -13,3 +13,5 @@ Rebuild (Blender 5.3, Python with numpy and Pillow with raqm, ffmpeg):
     FONT=Tajawal-Bold.ttf python ads.py finished ads
 
 Frames render at 810x1440 and are scaled to 1080x1920.
+
+`*_voice.mp4` add a synthetic Saudi voice-over (edge-tts, `ar-SA-HamedNeural`). `voice/` keeps the lines and the scripts that made and mixed them; their paths point at the working folder used at the time.
