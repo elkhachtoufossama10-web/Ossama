@@ -32,10 +32,13 @@ def bokeh(img, z, lens):                                       # what is already
     return img
 def finish(img, z, cam, t, M, f, lens, ex=.92, W=1920, H=1080, sig=.0010, tree=True):
     h, w = z.shape; eye, R = cam; z = np.minimum(np.nan_to_num(z, nan=1e4, posinf=1e4), 1e4); img = bokeh(img, z, lens); z = np.minimum(z, 1e4); q = 4; zs = np.minimum.reduce([z[a:h // q * q:q, b:w // q * q:q] for a in (0, 2) for b in (0, 2)]) if False else z[2:h // q * q:q, 2:w // q * q:q]
-    Vl.draw(np.array([0.]), np.array([-60.])) if not Vl._c else 0; s = shafts(np.array(eye, float), np.array(R, float), 18 / 85, w // q, h // q, zs.astype(np.float64), M.astype(np.float32), Vl._c['N'], S, U, Wv, t, sig); s = np.stack([gaussian_filter(s[..., k], 1.2) for k in (0, 1)], -1); s = np.stack([zoom(s[..., k], (h / s.shape[0], w / s.shape[1]), order=1) for k in (0, 1)], -1)
+    Vl.draw(np.array([0.]), np.array([-60.])) if not Vl._c else 0; s = shafts(np.array(eye, float), np.array(R, float), 18 / 85, w // q, h // q, zs.astype(np.float64), M.astype(np.float32), Vl._c['N'], S, U, Wv, t, sig); s = np.stack([gaussian_filter(s[..., k], 1.2) for k in (0, 1)], -1)
+    foc, fs = lens; k = (.085 / fs * np.abs(zs - foc) / np.maximum(zs, .02) * .085 / max(foc - .085, .02) / .036 * w > 40).astype(np.float32)[:s.shape[0], :s.shape[1]]
+    if k.mean() > .02: k = (gaussian_filter(k, 1.5) > .5).astype(np.float32); g = gaussian_filter(k, 9) + 1e-4; s = s * (1 - k[..., None]) + k[..., None] * np.stack([gaussian_filter(s[..., c] * k, 9) / g for c in (0, 1)], -1)
+    s = np.stack([zoom(s[..., k], (h / s.shape[0], w / s.shape[1]), order=1) for k in (0, 1)], -1)
     img = img * s[..., 1:] + s[..., :1] * Vl.SUNC * .50 + (1 - s[..., 1:]) * Vl.AMB * .7
     if (h, w) != (H, W): img = np.stack([zoom(img[..., k], (H / h, W / w), order=3) for k in range(3)], -1)
     img = np.clip(img, 0, 60); k = W / 1920; hot = np.clip(img, 0, 14); bl = sum(np.stack([gaussian_filter(hot[..., c], g * k) for c in range(3)], -1) * a for g, a in ((3, .035), (14, .030), (60, .035))); img = img * .90 + bl
     yy, xx = np.mgrid[0:H, 0:W]; r2 = ((xx / W - .5) ** 2 + ((yy / H - .5) * H / W) ** 2) / .33; img = img * (1 - .30 * r2)[..., None]
-    c = film(img * ex); l = c @ [.2126, .7152, .0722]; c = l[..., None] + (c - l[..., None]) * 1.06; sh = (1 - np.clip(l * 2.2, 0, 1))[..., None]; c = c + sh * np.array([-.002, .001, .005]) + .003; c = np.clip(c, 0, 1) ** (1 / 2.2)
+    c = film(img * ex * np.array([1.045, 1., .885])); l = c @ [.2126, .7152, .0722]; c = l[..., None] + (c - l[..., None]) * 1.06; sh = (1 - np.clip(l * 2.2, 0, 1))[..., None]; c = c + sh * np.array([-.002, .001, .005]) + .003; c = np.clip(c, 0, 1) ** (1 / 2.2)
     g = np.random.default_rng(1000 + f); a = gaussian_filter(g.standard_normal((H, W)), .62 * k); a /= a.std(); b = gaussian_filter(g.standard_normal((H, W, 3)), (.7 * k, .7 * k, 0)); b /= b.std(); l = c.mean(-1, keepdims=True); return np.clip(c + (a[..., None] * .8 + b * .35) * .0095 * (.45 + 1.1 * np.sqrt(np.clip(l * (1 - l), 0, 1))), 0, 1)
