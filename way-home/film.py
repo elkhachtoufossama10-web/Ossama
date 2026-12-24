@@ -37,15 +37,15 @@ class B(Base):   # trotting through golden forest
         return (x + .9 - t * .10, -5.0, 1.05 + float(s.H(np.array([x]), np.array([-5.]))[0]) * .5) + sway(t, 3) * .14, (x + .15, 0, .80 + float(s.H(np.array([x]), np.array([0.]))[0]) * .8), 37
     def post(s, img, z, cam, pc, t): P.spray(img, z, cam, s.L3, s.phase(t), s.rate, (1.7, 1.2, .8), 34)
 def noseat(o, root_, X): M = root_ @ X['hed']; return M[:3, :3] @ np.array([1.40, 0, 1.38]) + M[:3, 3]
-class C(Base):   # close-up under the first green light
-    dur = 4.5; hairs = 170000; spp = 9; sd = (.2, 1, .5); ex = 3.3; ap = 2.2; haze = (.003, (.015, .035, .06), (.015, .045, .055)); flakes = dict(n=2600, wind=(.15, .1, -.45), col=(.30, .42, .50), size=.009)
+class C(Base):   # close-up, last light
+    dur = 4.5; hairs = 170000; spp = 9; sd = (-.30, .92, .30); ex = 1.0; ap = 2.0; haze = (.0035, (.20, .22, .38), (1.3, .70, .40)); flakes = dict(n=2600, wind=(.15, .1, -.45), col=(1.3, 1., .85), size=.009)
     def pose(s, t): look_ = ss(1.5, 2.7, t); b = .5 + .5 * np.sin(t * 4.2); return fox.gait(.03, 0, head=(-.22 + .30 * look_, .10 - .26 * look_, .06 * look_), ears=(.35 * ss(.7, .85, t) * (1 - ss(1.1, 1.4, t)) + .02 * np.sin(t * 3), -.05), breathe=b, neck=-.08 * look_)[0]
     def build(s, sc):
-        s.H = H = hills(.5, .1, 9); m = s.snow(); N.ground(H, m, (-40, 50, -40, 60), .5); N.forest(H, N.scatter(70, (-45, 10, -30, 50), lambda x, y, r: np.hypot(x, y) > 9 and x < -2, 6, .5, 1.1), 9); S.world(sc, N.sky_aurora(0, gain=1.2), 1.5); S.sun(sc, (-.75, .55, .55), (.35, 1., .62), 1.5, .3); S.sun(sc, (.8, -.75, .55), (.45, .62, 1.), .30, .3); s.f = S.Fox(s.hairs); s.R = root(0, 0, H, 0, .1)
+        s.H = H = hills(.5, .1, 9); m = s.snow(); N.ground(H, m, (-40, 50, -40, 60), .5); N.forest(H, N.scatter(90, (-60, 10, -40, 60), lambda x, y, r: np.hypot(x, y) > 17 and x < -2 and not 78 < np.degrees(np.arctan2(y, x)) < 134, 6, .5, 1.1), 9); S.world(sc, N.sky_sun(s.sd, (.14, .20, .42), (.46, .40, .54), (1.5, .72, .36), 1.3, .4), .60); S.sun(sc, s.sd, (1, .56, .28), 13., .03); S.sun(sc, (.55, -.80, .65), (1., .80, .68), 1.3, .4); s.f = S.Fox(s.hairs); s.R = root(0, 0, H, 0, .1)
     def frame(s, t):
-        X = s.pose(t); bl = max(np.exp(-((t - 1.35) / .055) ** 2), np.exp(-((t - 3.7) / .06) ** 2)); s.f.blink = bl; s.f.pose(X, s.R, lambda q: .10 * np.sin(q[..., :1] * 7 + q[..., 2:] * 5 + t * 3.0) + np.array([-.08, 0, 0])); s.focus = 2.05
+        X = s.pose(t); bl = max(np.exp(-((t - 1.35) / .055) ** 2), np.exp(-((t - 3.7) / .06) ** 2)); s.f.blink = .42 + .58 * bl; s.f.pose(X, s.R, lambda q: .10 * np.sin(q[..., :1] * 7 + q[..., 2:] * 5 + t * 3.0) + np.array([-.08, 0, 0])); s.focus = 2.05
         return (3.0 - t * .05, -1.42, 1.40) + sway(t, 5) * .035, (1.00, -.02, 1.47 + .05 * ss(1.6, 3, t)), 60
-    def post(s, img, z, cam, pc, t): P.breath(img, z, cam, lambda q: noseat(0, s.R, s.pose(q)), lambda q: (s.R @ s.pose(q)['hed'])[:3, 0], t + .6, (.16, .24, .27), 1.7)
+    def post(s, img, z, cam, pc, t): P.breath(img, z, cam, lambda q: noseat(0, s.R, s.pose(q)), lambda q: (s.R @ s.pose(q)['hed'])[:3, 0], t + .6, (1.1, .82, .66), 1.5)
 class D(Base):   # aurora over the frozen lake
     dur = 5; hairs = 90000; spp = 9; ex = 2.5; haze = (.0009, (.012, .035, .050), (.012, .06, .05)); flakes = dict(n=1300, wind=(.1, 0, -.35), col=(.22, .32, .36), size=.008)
     def build(s, sc):
@@ -86,7 +86,7 @@ class GG(F):     # pull away
     def words(s, im, t): return P.text(im, 'Every frame of this film was written as code.', (960, 738), 32, ss(2.2, 3.2, t) * (1 - ss(4.9, 5.5, t)), '/usr/share/fonts/opentype/inter/InterDisplay-Regular.otf')
 SHOTS = dict(A=A, B=B, C=C, D=D, E=E, F=F, G=GG); ORDER = 'ABCDEFG'
 def camkey(c): return c[0], c[1], c[2]
-n_night = lambda i: i in (2, 3)
+n_night = lambda i: i == 3
 def comp(s, fn, t, cam, pc, idx):
     rgb, z, mi = look.load(fn); img = P.up(np.nan_to_num(np.minimum(rgb, 60)).astype(np.float32)); zr = z; z = P.up(z.astype(np.float32)); img = np.maximum(img, 0); d = cam.rays(); sd = np.array(s.sd) / np.linalg.norm(s.sd); k = np.clip(d @ sd, 0, 1); den, c0, c1 = s.haze; hc = np.array(c0) + (np.array(c1) - np.array(c0)) * (k ** 5)[..., None]; big = lambda a: np.clip(np.asarray(Image.fromarray(a.astype(np.float32)).resize((P.FW, P.FH), Image.BICUBIC)), 0, 1); z6 = np.minimum(np.nan_to_num(zr, posinf=6000), 6000); w = getattr(s, 'edge', 5); zf, zb = P.minf(z6, w), P.maxf(z6, w); al = np.where(zb - zf > .02 * zf, np.clip((mi * 6000 - zf) / np.maximum(zb - zf, 1e-3), 0, 1), 0); fog = lambda q: np.where(q > 5900, 0 if den < .04 else .97, 1 - np.exp(-den * np.minimum(q, 2700)))
     f = big(fog(zf) * (1 - al) + fog(zb) * al); cov = big((zf > 5900) * (1 - al) + (zb > 5900) * al); zg = zf * (1 - al) + zb * al; img = img * (1 - f[..., None]) + hc * f[..., None]
