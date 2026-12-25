@@ -1,4 +1,4 @@
-# python cut.py frames voice_dir voice out.mp4 : slows each shot to its line with optical flow, film finish, synthesised score and room sound.
+# python cut.py frames voice_dir voice out.mp4 : slows each shot to its line with exact motion from vec.py (optical flow for a, e), film finish, synthesised score and room sound.
 import numpy as np, sys, os, subprocess, cv2, soundfile as sf
 from multiprocessing import Pool
 from scipy.signal import butter, sosfilt, resample_poly
@@ -8,17 +8,28 @@ def voice(s): x, r = sf.read(f'{vd}/en_{vo}_{s}.wav'); return resample_poly(x, S
 V = {s: voice(s) for s in N}; D = {s: int(np.ceil((LEAD.get(s, .45) + len(V[s]) / SR + TAIL.get(s, .55)) * FPS)) for s in N}
 def path(s):                                                               # source frame for each output frame
     n = D[s]
-    if s != 'a': return np.linspace(0, N[s] - 1, n)
-    t = np.arange(n) / FPS; return np.minimum(np.where(t < 2, t * 24, 48 + (t - 2) * 24 / 5), N['a'] - 1)
-CLIP, jobs, t0 = {}, [], 0
+    if s != 'a': return np.linspace(0, N[s] - 2, n)
+    t = np.arange(n) / FPS; return np.minimum(np.where(t < 2, t * 24, 48 + (t - 2) * 24 / 5), N['a'] - 2)
+KEY = {s: sorted(int(f[2:6]) for f in os.listdir(src) if f.startswith(s + '_') and len(f) == 10) for s in N}; assert all(k and k[0] == 0 and k[-1] >= N[s] - 2 for s, k in KEY.items())
+CLIP, t0 = {}, 0
 for s in N: CLIP[s] = t0; t0 += D[s]
 tot = t0; K = {s: path(s) for s in N}
 def load(s, k): return cv2.imread(f'{src}/{s}_{int(k):04d}.png')
+def warp(A, B, f, b, u):                                                   # in-between frame from the motion both ways; where they disagree (something was hidden) trust the side that saw it
+    h, w = f.shape[:2]; X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); R = lambda I, x, y, m=cv2.INTER_LINEAR: cv2.remap(I, x.astype(np.float32), y.astype(np.float32), m, borderMode=cv2.BORDER_REPLICATE)
+    def solve(F, u):
+        q = F * 0
+        for _ in range(6): q = R(F, X - u * q[..., 0], Y - u * q[..., 1])
+        return q, X - u * q[..., 0], Y - u * q[..., 1]
+    inn = lambda x, y: (x > -.5) & (x < w - .5) & (y > -.5) & (y < h - .5); fa, xa, ya = solve(f, u); fb, xb, yb = solve(b, 1 - u); ea = np.abs(fa + R(b, xa + fa[..., 0], ya + fa[..., 1])).max(-1); eb = np.abs(fb + R(f, xb + fb[..., 0], yb + fb[..., 1])).max(-1)
+    wa = ((1 - u) * (np.exp(-ea) * inn(xa, ya) + 1e-3))[..., None]; wb = (u * (np.exp(-eb) * inn(xb, yb) + 1e-3))[..., None]; L4 = cv2.INTER_LANCZOS4; return (R(A, xa, ya, L4).astype(np.float32) * wa + R(B, xb, yb, L4).astype(np.float32) * wb) / (wa + wb)
 def src_frame(s, i):
-    k = K[s][min(max(i, 0), D[s] - 1)]; k0 = int(k); u = k - k0; A = load(s, k0)
-    if u < .02: return A.astype(np.float32)
-    B = load(s, k0 + 1); g = [cv2.cvtColor(x, cv2.COLOR_BGR2GRAY) for x in (A, B)]; d = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); f, b = d.calc(g[0], g[1], None), d.calc(g[1], g[0], None); h, w = g[0].shape; X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); w_ = lambda I, q: cv2.remap(I, X + q[..., 0], Y + q[..., 1], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
-    return w_(A, -u * f) * (1 - u) + w_(B, -(1 - u) * b) * u
+    ks = KEY[s]; k = min(K[s][min(max(i, 0), D[s] - 1)], ks[-1]); j = np.searchsorted(ks, k, 'right') - 1; k0 = ks[j]; A = load(s, k0)
+    if k - k0 < .02 or j + 1 == len(ks): return A.astype(np.float32)
+    k1 = ks[j + 1]; u = float(k - k0) / (k1 - k0); B = load(s, k1); v = f'{src}/vec/{s}_%04d.npy'
+    if os.path.exists(v % k0): f, b = np.load(v % k0)[..., 2:].astype(np.float32) * np.float32((-1, 1)), np.load(v % k1)[..., :2].astype(np.float32) * np.float32((1, -1))
+    else: g = [cv2.cvtColor(x, cv2.COLOR_BGR2GRAY) for x in (A, B)]; d = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); f, b = d.calc(g[0], g[1], None), d.calc(g[1], g[0], None)
+    return warp(A, B, f, b, u)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = 1 - .20 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)[..., None] ** 1.3 / 2 ** .3
 def one(i):
     s = max((q for q in N if CLIP[q] <= i), key=lambda q: CLIP[q]); j = i - CLIP[s]; a = src_frame(s, j); nx = 'abcdefgh'.find(s) + 1
