@@ -7,7 +7,7 @@ from scipy.signal import butter, sosfilt
 from post import grade
 cv2.setNumThreads(1); raw, vdir, out, which = sys.argv[1:5]; FPS, SR = 24, 48000; rng = np.random.default_rng(4)
 # voice line, shot, first, last frame, zoom, zoom centre (x, y), tail seconds
-CUTS = {'1': [('p1', 'r', 0, 0, 1, .5, .5, .12), ('p2', 'r', 0, 0, 1.28, .47, .40, .35), ('p3', 'b', 0, 83, 1, .5, .5, .25), ('p5', 'd', 0, 53, 1, .5, .5, .30), ('p4', 'c', 0, 77, 1, .5, .5, .35), ('p6', 'e', 0, 65, 1, .5, .5, .50)],
+CUTS = {'1': [('p1', 'r', 0, 0, 1, .5, .5, .12), ('p2', 'r', 0, 0, 1.28, .20, .40, .35), ('p3', 'b', 0, 83, 1, .5, .5, .25), ('p5', 'd', 0, 53, 1, .5, .5, .30), ('p4', 'c', 0, 77, 1, .5, .5, .35), ('p6', 'e', 0, 65, 1, .5, .5, .50)],
         '2': [('q1', 'd', 0, 53, 1, .5, .5, .25), ('q2', 'r', 0, 0, 1, .5, .5, .35), ('q3', 'b', 0, 83, 1, .5, .5, .25), ('q4', 'c', 0, 77, 1, .5, .5, .30), ('q5', 'e', 0, 65, 1, .5, .5, .50)]}[which]
 RO = os.environ.get('ROACH', raw)                                          # frames of shot r (roaches.sh): full-speed, joined on to the empty scene
 def rd(p):
@@ -26,7 +26,7 @@ def one(j):
     i, s, k, z, cx, cy = j; k0 = int(k); u = k - k0; A = roach(k0) if s == 'r' else load(s, k0); I = between(A, load(s, k0 + 1), u) if u >= .02 and s != 'r' else A; h, w = I.shape[:2]
     im = Image.fromarray(I[..., ::-1])
     if s == 'r':                                                           # hand-held drift, and a slow push in
-        t = k / FPS; w4 = lambda p: sum(a * np.sin(6.283 * f * t + p * f * 9) for f, a in ((.23, 1), (.61, .5), (1.3, .25), (2.7, .1))); z *= 1.035 + .005 * t; cx += .10 * w4(1.); cy += .10 * w4(2.3)
+        t = k / FPS; w4 = lambda p: sum(a * np.sin(6.283 * f * t + p * f * 9) for f, a in ((.23, 1), (.61, .5), (1.3, .25), (2.7, .1))); z *= 1.035 + .005 * t; j_ = .10 if z < 1.2 else .035; cx += j_ * w4(1.); cy += j_ * w4(2.3)
     if z > 1: x, y = cx * w * (1 - 1 / z), cy * h * (1 - 1 / z); im = im.resize((1080, 1920), Image.LANCZOS, box=(x, y, x + w / z, y + h / z))
     return grade(im, s, k, i * 7 + 3).tobytes()
 ease = lambda x: (lambda x: x * x * x * (x * (6 * x - 15) + 10))(np.clip(x, 0, 1))
