@@ -48,9 +48,9 @@ def one(q):
     if f0 and j < 2: a += (.16, .06)[j]
     if cap:
         if caps == 'offer':
-            for (t, sz, fg, bg), cy, dl in zip(OFFER, (318, 458, 612), (3, 10, 20)): put(a, t, sz, fg, bg, cy, j - dl)
+            for (t, sz, fg, bg), cy, dl in zip(OFFER, (296, 462, 618), (3, 10, 20)): put(a, t, sz, fg, bg, cy, j - dl)
         else:
-            for q_, (t, fg, bg) in enumerate(caps): put(a, t, 88, fg, bg, 350 + 146 * q_, j - (-9 if not f0 and not q_ else 3 + 20 * q_))
+            for q_, (t, fg, bg) in enumerate(caps): put(a, t, 88, fg, bg, 326 + 146 * q_, j - (-9 if not f0 and not q_ else 3 + 20 * q_))
     return (np.clip(a, 0, 1) * 255 + np.random.default_rng(i).random((H, W, 1)) * .9).astype(np.uint8).tobytes()
 # ---------------------------------------------------------------- sound
 def band(r, n, lo, hi): return sosfilt(butter(2, (lo, hi), 'band', fs=SR, output='sos'), r.standard_normal(n))
