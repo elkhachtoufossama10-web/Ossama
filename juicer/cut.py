@@ -12,7 +12,7 @@ ADS = dict(
  ad1_problem=(108, 57, [('mess', ['a1'], [('كل هالمواعين…', WH, DK), ('عشان كوب عصير؟', WH, CO)], .12, .30, 0), ('hero', ['a2'], [('بدون أسلاك', WH, CO)], .15, .25, 0), ('drop', ['a3'], [('حط فواكهك', WH, DK)], .10, .35, .55), ('blend', ['a4'], [('واضغط الزر', WH, DK)], .10, .45, 0), ('pour', ['a5'], [('صب واشرب', WH, DK)], .12, .30, 0), ('wash', ['a6'], [('تفكها وتغسلها بسهولة', WH, DK)], .12, .30, 0), ('endp', ['a7'], 'offer', .15, 1.5, 0)]),
  ad2_demo=(118, 60, [('macro', ['b1', 'b2'], [('شف وش بيصير!', WH, CO)], .25, .55, .25), ('blade', ['b3'], [('شفرات ستانلس · 3 سرعات', WH, DK)], .15, .35, 0), ('blend', ['b4'], [('في أقل من دقيقة', WH, CO)], .15, .20, 0), ('pour', ['b5'], [('كوب كامل · 450 مل', WH, DK)], .12, .55, 0), ('endw', ['b6'], 'offer', .15, 1.7, 0)]),
  ad3_money=(100, 55, [('cups', ['c1'], [('كم تدفع على العصير', WH, DK), ('كل شهر؟', WH, CO)], .15, .40, 0), ('own', ['c2'], [('سوّه بنفسك', WH, CO)], .15, .30, 0), ('desk', ['c3'], [('في الدوام', WH, DK)], .15, .55, 0), ('gym', ['c4'], [('بعد النادي', WH, DK)], .15, .55, 0), ('sand', ['c5'], [('وحتى في الكشتة', WH, DK)], .15, .50, 0), ('usb', ['c6'], [('تشحنها بسلك USB', WH, DK)], .15, .30, 0), ('endg', ['c7'], 'offer', .15, 1.5, 0)]))
-OFFER = [('الخلاطة المحمولة', 78, WH, None), ('199 ريال', 178, WH, CO), ('الدفع عند الاستلام', 74, DK, YE)]
+OFFER = [('الخلاطة المحمولة', 78, WH, None), ('199 ريال', 156, WH, CO), ('الدفع عند الاستلام', 74, DK, YE)]
 def wav(k):
     p = json.load(open(f'{vd}/pick.json')).get(k, k + '_1'); x = np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', f'{vd}/{p}.wav', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, '<f4').copy(); e = np.convolve(np.abs(x), np.ones(960) / 960, 'same') > .012; i = np.flatnonzero(e); x = x[max(0, i[0] - 1200):i[-1] + 2400]; return x * min(.92 / np.abs(x).max(), .115 / np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)))
 def build(ad):
@@ -24,19 +24,10 @@ def build(ad):
     return T, V, f0
 # ---------------------------------------------------------------- picture
 KEYS = lru_cache(None)(lambda s: sorted(int(p[-8:-4]) for p in glob.glob(f'{src}/{s}_????.png')))
-load = lru_cache(6)(lambda s, k: cv2.imread(f'{src}/{s}_{k:04d}.png').astype(np.float32)); vec = lru_cache(6)(lambda s, k: np.load(f'{src}/{s}_{k:04d}.npy').astype(np.float32))
-def splat(Fs, u, h, w):                                                       # motion seen from the in-between moment: faster (nearer) things win
-    B = np.zeros((h, w, 2), np.float32); m = np.zeros((h, w), bool); Y, X = np.mgrid[0:h, 0:w]
-    for f, s in Fs:
-        sp = np.abs(f).sum(-1).ravel(); o = np.argsort(sp, kind='stable'); f2 = f.reshape(-1, 2)[o]; x = np.rint(X.ravel()[o] + f2[:, 0] * s).astype(int); y = np.rint(Y.ravel()[o] + f2[:, 1] * s).astype(int); k = (x >= 0) & (x < w) & (y >= 0) & (y < h); q = np.zeros((h, w, 2), np.float32); mm = np.zeros((h, w), bool); q[y[k], x[k]] = f2[k]; mm[y[k], x[k]] = True; g = mm & ~m; B[g] = q[g] * (1 if Fs[0][0] is f else -1); m |= mm
-    if not m.all(): k = np.ones((7, 7), np.float32); a = cv2.filter2D(m.astype(np.float32), -1, k); B = np.where(m[..., None], B, cv2.filter2D(B * m[..., None], -1, k) / np.maximum(a, 1)[..., None])
-    return np.dstack([cv2.medianBlur(B[..., i], 5) for i in (0, 1)])
-def frame(s, k):
-    ks = KEYS(s); k = min(max(k, 0), ks[-1]); j = int(np.searchsorted(ks, k, 'right')) - 1; k0 = ks[j]
-    if j + 1 == len(ks) or k - k0 < .03: return load(s, k0)
-    k1 = ks[j + 1]; u = (k - k0) / (k1 - k0); A, B = load(s, k0), load(s, k1); h, w = A.shape[:2]; f = vec(s, k0)[..., 2:] * np.float32((-1, 1)); b = vec(s, k1)[..., :2] * np.float32((1, -1)); M = splat([(f, u), (b, 1 - u)], u, h, w); X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); R = lambda I, x, y, m=cv2.INTER_LINEAR: cv2.remap(I, x, y, m, borderMode=cv2.BORDER_REPLICATE)
-    xa, ya, xb, yb = X - u * M[..., 0], Y - u * M[..., 1], X + (1 - u) * M[..., 0], Y + (1 - u) * M[..., 1]; ea = np.abs(R(f, xa, ya) - M).max(-1); eb = np.abs(R(b, xb, yb) + M).max(-1); ok = lambda x, y: (x > -1) & (x < w) & (y > -1) & (y < h); wa = ((1 - u) * (np.exp(-ea / 1.5) * ok(xa, ya) + 1e-3))[..., None]; wb = (u * (np.exp(-eb / 1.5) * ok(xb, yb) + 1e-3))[..., None]
-    return (R(A, xa, ya, cv2.INTER_CUBIC) * wa + R(B, xb, yb, cv2.INTER_CUBIC) * wb) / (wa + wb)
+load = lru_cache(6)(lambda s, k: cv2.imread(f'{src}/{s}_{k:04d}.png').astype(np.float32))
+def frame(s, k):                                                               # a rendered key, or the in-between that mid.py + warp.py made for exactly this moment
+    k = min(max(k, 0), KEYS(s)[-1]); i = int(round(k * 100)); return load(s, i // 100) if i % 100 == 0 and i // 100 in KEYS(s) else cv2.imread(f'{src}/mid/{s}_{i:06d}.jpg').astype(np.float32)
+def srck(s, st, n, j): m = SD[s] * FPS; k0 = st * 24; return k0 + j * min(1, (m - 1 - k0) / max(1, n - 1)) if s in DYN else (int(m) - 1) * j / max(1, n - 1)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = (1 - .13 * (((xx - W / 2) / W * 1.5) ** 2 + ((yy - H * .47) / H * 1.7) ** 2))[..., None]
 def grade(a, i):
     a = np.clip(a / 255, 0, 1); a = a + (a - cv2.GaussianBlur(a, (0, 0), 1.3)) * .55; l = (a @ np.float32((.114, .587, .299)))[..., None]; a = l + (a - l) * 1.30; a = np.clip(a, 0, 1); a = a + .16 * (a * a * (3 - 2 * a) - a) * 1.6 - .012; a = a * np.float32((.985, 1., 1.012)) * VIG; r = np.random.default_rng(i); g = cv2.resize(r.standard_normal((H // 2, W // 2)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC); return np.clip(a + g[..., None] * .008, 0, 1)
@@ -51,13 +42,12 @@ def put(I, txt, size, fg, bg, cy, age, maxw=950):
     a, w, h = pill(txt, size, fg, bg); z = .5 * min(1, maxw / w) * (1 + .12 * np.exp(-age / 1.6) * np.cos(age * 1.1) - .55 * np.exp(-age * 1.5)); M = np.float32([[z, 0, W / 2 - a.shape[1] * z / 2], [0, z, cy - a.shape[0] * z / 2]]); c = cv2.warpAffine(cv2.GaussianBlur(a, (0, 0), .6), M, (W, H), flags=cv2.INTER_LINEAR); I *= 1 - c[..., 3:]; I += c[..., :3]
 def one(q):
     ad, i, cap = q; T, tot = PLAN[ad]; s, f0, n, caps, st = next(t for t in T if t[1] <= i < t[1] + t[2]); j = i - f0; m = SD[s] * FPS
-    if s in DYN: k0 = st * 24; k = k0 + j * min(1, (m - 1 - k0) / max(1, n - 1))
-    else: k = (m - 1) * j / max(1, n - 1)
+    k = srck(s, st, n, j)
     a = frame(s, k); h, w = a.shape[:2]; z = W / w * (1 + (.045 * np.exp(-j / 3.) if f0 else 0)); a = cv2.warpAffine(a, np.float32([[z, 0, W / 2 - w * z / 2], [0, z, H / 2 - h * z / 2]]), (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE); a = grade(a, i); a = np.ascontiguousarray(a, np.float32)
     if f0 and j < 2: a += (.16, .06)[j]
     if cap:
         if caps == 'offer':
-            for (t, sz, fg, bg), cy, dl in zip(OFFER, (345, 500, 672), (3, 10, 20)): put(a, t, sz, fg, bg, cy, j - dl)
+            for (t, sz, fg, bg), cy, dl in zip(OFFER, (318, 458, 612), (3, 10, 20)): put(a, t, sz, fg, bg, cy, j - dl)
         else:
             for q_, (t, fg, bg) in enumerate(caps): put(a, t, 88, fg, bg, 350 + 146 * q_, j - (-9 if not f0 and not q_ else 3 + 20 * q_))
     return (np.clip(a, 0, 1) * 255 + np.random.default_rng(i).random((H, W, 1)) * .9).astype(np.uint8).tobytes()
@@ -108,15 +98,18 @@ def enc(p, w, h, vf, wv): return subprocess.Popen(['ffmpeg', '-nostdin' if 0 els
 want = sys.argv[4:] or list(ADS); B_ = {a: build(a) for a in want}; PLAN = {a: (B_[a][0], B_[a][2]) for a in want}
 if __name__ == '__main__':
     import wave; os.makedirs(out, exist_ok=True)
+    WANT = {}
     for ad in want:
         T, V, tot = B_[ad]; print(ad, '%.1f s' % (tot / FPS), [(s, round(n / FPS, 2)) for s, _, n, _, _ in T], flush=True)
-        if os.environ.get('PLAN'): continue
+        if os.environ.get('PLAN'):                                             # what mid.py has to make
+            for s, _, n, _, st in T: WANT.setdefault(s, set()).update(int(round(min(srck(s, st, n, j), 1e9) * 100)) for j in range(n))
+            json.dump({k: sorted(v) for k, v in WANT.items()}, open(os.environ['PLAN'], 'w')); continue
         if os.environ.get('TEST'):
             for q in os.environ['TEST'].split(','): i = min(tot - 1, int(float(q) * tot)); Image.fromarray(np.frombuffer(one((ad, i, True)), np.uint8).reshape(H, W, 3)[..., ::-1]).save(f'{out}/{ad}_{i:04d}.png')
             continue
         wv = f'{out}/{ad}.wav'; y = sound(ad, T, V, tot)
         with wave.open(wv, 'wb') as h: h.setnchannels(2); h.setsampwidth(2); h.setframerate(SR); h.writeframes((y * 32767).astype('<i2').tobytes())
-        P = [enc(f'{out}/{ad}_9x16.mp4', W, H, '', wv), enc(f'{out}/{ad}_4x5.mp4', W, 1350, 'crop=1080:1350:0:250,', wv)]
+        P = [enc(f'{out}/{ad}_9x16.mp4', W, H, '', wv), enc(f'{out}/{ad}_4x5.mp4', W, 1350, 'crop=1080:1350:0:236,', wv)]
         with Pool(4) as p:
             for b in p.imap(one, [(ad, i, True) for i in range(tot)], 4): [q.stdin.write(b) for q in P]
         for q in P: q.stdin.close(); assert q.wait() == 0
