@@ -27,7 +27,8 @@ KEYS = lru_cache(None)(lambda s: sorted(int(p[-8:-4]) for p in glob.glob(f'{src}
 load = lru_cache(6)(lambda s, k: cv2.imread(f'{src}/{s}_{k:04d}.png').astype(np.float32))
 def frame(s, k):                                                               # a rendered key, or the in-between that mid.py + warp.py made for exactly this moment
     k = min(max(k, 0), KEYS(s)[-1]); i = int(round(k * 100)); return load(s, i // 100) if i % 100 == 0 and i // 100 in KEYS(s) else cv2.imread(f'{src}/mid/{s}_{i:06d}.jpg').astype(np.float32)
-def srck(s, st, n, j): m = SD[s] * FPS; k0 = st * 24; return k0 + j * min(1, (m - 1 - k0) / max(1, n - 1)) if s in DYN else (int(m) - 1) * j / max(1, n - 1)
+def srck(s, st, n, j):                                                         # moment of the shot shown at output frame j; fast tumbling objects use real renders only
+    m = SD[s] * FPS; k0 = st * 24; k = k0 + j * min(1, (m - 1 - k0) / max(1, n - 1)) if s in DYN else (int(m) - 1) * j / max(1, n - 1); return round(k) if s in ('drop', 'macro', 'cups') else k
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = (1 - .13 * (((xx - W / 2) / W * 1.5) ** 2 + ((yy - H * .47) / H * 1.7) ** 2))[..., None]
 def grade(a, i):
     a = np.clip(a / 255, 0, 1); a = a + (a - cv2.GaussianBlur(a, (0, 0), 1.3)) * .55; l = (a @ np.float32((.114, .587, .299)))[..., None]; a = l + (a - l) * 1.30; a = np.clip(a, 0, 1); a = a + .16 * (a * a * (3 - 2 * a) - a) * 1.6 - .012; a = a * np.float32((.985, 1., 1.012)) * VIG; r = np.random.default_rng(i); g = cv2.resize(r.standard_normal((H // 2, W // 2)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC); return np.clip(a + g[..., None] * .008, 0, 1)

@@ -129,10 +129,10 @@ if __name__ == '__main__':
         s, a, b, st = (job + ':0:1:1').split(':')[:4] if ':' not in job else job.split(':'); n = int(SD[s] * 24); fs = [min(f, n - 1) for f in range(int(a), min(int(b), n - 1 + int(st)), int(st))]; fs = sorted(set(fs)); todo = [f for f in fs if not os.path.exists(f'{out}/{s}_{f:04d}.png')]
         if not todo and not os.environ.get('VEC'): continue
         for k, v in base.items(): [getattr(bpy.data, k).remove(o) for o in list(getattr(bpy.data, k)) if o not in v]
-        FR.clear(); MV.clear(); cam.animation_data_clear(); cd.animation_data_clear(); t0 = time.time(); t = wd.node_tree; [t.nodes.remove(q) for q in list(t.nodes) if q.type not in ('BACKGROUND', 'OUTPUT_WORLD')]; pose = globals()['b_' + s](); t1 = time.time(); r.use_motion_blur = False
+        FR.clear(); MV.clear(); cam.animation_data_clear(); cd.animation_data_clear(); t0 = time.time(); t = wd.node_tree; [t.nodes.remove(q) for q in list(t.nodes) if q.type not in ('BACKGROUND', 'OUTPUT_WORLD')]; pose = globals()['b_' + s](); t1 = time.time(); r.use_motion_blur = False; r.use_persistent_data = True
         for f in todo:
             pose(f / 24, f / (n - 1))
-            if getattr(pose, 'blur', 0): z = W['spin'].rotation_euler.z; dz = (W.get('zl', z), z); pose((f + .5) / 24, f / (n - 1)); z2 = W['spin'].rotation_euler.z; W['spin'].animation_data_clear(); [setattr(W['spin'].rotation_euler, 'z', q) or W['spin'].keyframe_insert('rotation_euler', frame=g) for g, q in ((1, z), (2, z + 2 * (z2 - z)))]; sc.frame_set(1); r.use_motion_blur = True; r.motion_blur_shutter = .5
+            if getattr(pose, 'blur', 0): z = W['spin'].rotation_euler.z; dz = (W.get('zl', z), z); pose((f + .5) / 24, f / (n - 1)); z2 = W['spin'].rotation_euler.z; W['spin'].animation_data_clear(); [setattr(W['spin'].rotation_euler, 'z', q) or W['spin'].keyframe_insert('rotation_euler', frame=g) for g, q in ((1, z), (2, z + 2 * (z2 - z)))]; sc.frame_set(1); r.use_persistent_data = False; r.use_motion_blur = True; r.motion_blur_shutter = .5; r.motion_blur_position = 'START'
             p = f'{out}/{s}_{f:04d}.png'; r.filepath = p + '.t.png'; bpy.ops.render.render(write_still=True); os.replace(p + '.t.png', p); print('SHOT', s, f, 'build %.1f' % (t1 - t0), round(time.time() - t1, 1), flush=True); t1 = time.time()
         if W.get('spin') and s == 'blade': W['spin'].animation_data_clear()
         if os.environ.get('VEC'):                                              # one-sample pass: where every pixel goes until the next and previous listed frame
