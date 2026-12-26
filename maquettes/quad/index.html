@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Maquette site quad</title><meta name="claude:search" content="A sample website for a quad and buggy agency near Marrakech, in French, English and Arabic. The visitor picks a ride, a date and the number of people, then previews the WhatsApp message. Dark blue and orange with desert pictures."><style>@font-face {
+<!DOCTYPE html><html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Quad et buggy près de Marrakech</title><meta name="description" content="Choisissez la sortie et la date, le total se calcule, et réservez sur WhatsApp."><meta property="og:title" content="Quad et buggy près de Marrakech"><meta property="og:description" content="Choisissez la sortie et la date, le total se calcule, et réservez sur WhatsApp."><meta property="og:image" content="https://elkhachtoufossama10-web.github.io/Ossama/maquettes/quad/og.jpg"><meta name="claude:search" content="A sample website for a quad and buggy agency near Marrakech, in French, English and Arabic. The visitor picks a ride, a date and the number of people, then previews the WhatsApp message. Dark blue and orange with desert pictures."><style>@font-face {
   font-family: Cairo;
   font-weight: 700;
   src: url(86ff08bb.ttf);
@@ -617,13 +617,104 @@ footer {
     width: 100%;
   }
 }
-</style></head><body><div class="demo" data-t="demo">Proposition de site, non officielle. Textes et activités à valider par l'agence.</div><header class="hero"><nav class="w"><div class="logo"><span><span data-t="nm">Votre agence</span><small>Marrakech</small></span></div><div class="langs"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="ar">ع</button></div></nav><div class="w in"><h1 data-t="h1">Quad et buggy, entre lac et désert.</h1><p data-t="lead">Au départ de Lalla Takerkoust, près de Marrakech. Choisissez votre sortie et réservez sur WhatsApp.</p><div class="cta"><a class="btn p" href="#book"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l1-1.9-2.3-1-1 .9a5 5 0 0 1-2-2l.9-1-1-2.3z" fill="currentColor" stroke="none"/></svg><span data-t="cta">Réserver</span></a><a class="btn s" href="#rides" data-t="cta2">Voir les sorties</a></div></div></header>
+.pp {
+  display: block;
+  font: 900 30px/1.2 Cairo;
+  color: #ffb27a;
+  margin: 0 0 18px;
+}
+.pp small {
+  font-size: 16px;
+  color: #fff;
+}
+.gal {
+  padding-top: 0;
+}
+.gg {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+  grid-template-columns: 1fr 1fr;
+}
+.gg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  aspect-ratio: 4/3;
+}
+.gg img:first-child {
+  grid-column: 1/-1;
+  aspect-ratio: 16/10;
+}
+@media (min-width: 761px) {
+  .gg {
+    grid-template-columns: 1.62fr 1fr;
+  }
+  .gg img:first-child {
+    grid-column: 1;
+    grid-row: 1/3;
+    aspect-ratio: auto;
+    max-height: 560px;
+  }
+  .gg img:nth-child(n+2) {
+    max-height: 273px;
+  }
+}
+.tot {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 14px;
+  border-top: 2px solid #ffffff40;
+  padding: 14px 2px;
+  margin-bottom: 10px;
+}
+.tot:empty {
+  display: none;
+}
+.tot small {
+  display: block;
+  font-size: 15px;
+}
+.tot strong {
+  font: 900 36px/1.2 Cairo;
+  color: #ffb27a;
+  white-space: nowrap;
+}
+.ex {
+  font-size: 14px;
+  margin-top: 12px;
+  opacity: .85;
+}
+@media (max-width: 350px) {
+  nav.w {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  .langs {
+    gap: 2px;
+  }
+  .langs button {
+    padding: 8px 9px;
+  }
+  .logo {
+    font-size: 18px;
+  }
+}
+</style></head><body><div class="demo" data-t="demo">Proposition de site, non officielle. Textes et activités à valider par l'agence.</div><header class="hero"><nav class="w"><div class="logo"><span><span data-t="nm">Votre agence</span><small>Marrakech</small></span></div><div class="langs"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="ar">ع</button></div></nav><div class="w in"><h1 data-t="h1">Quad et buggy, entre lac et désert.</h1><p data-t="lead">Au départ de Lalla Takerkoust, près de Marrakech. Choisissez votre sortie et réservez sur WhatsApp.</p><div class="cta"><a class="btn p" href="#book"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l1-1.9-2.3-1-1 .9a5 5 0 0 1-2-2l.9-1-1-2.3z" fill="currentColor" stroke="none"/></svg><span data-t="cta">Réserver</span></a><a class="btn s" href="#rides" data-t="cta2">Voir les sorties</a></div></div></header>
 <div class="facts"><div class="w"><div><b data-t="f1b">Vos avis</b><span data-t="f1">votre note affichée ici</span></div><div><b data-t="f2b">Lac et désert</b><span data-t="f2">pistes du lac et d'Agafay</span></div><div><b data-t="f3b">Route</b><span data-t="f3">de Marrakech, vers Amizmiz</span></div></div></div>
-<main><section id="rides"><div class="w"><h2 data-t="ch">Choisissez votre sortie</h2><p class="sub" data-t="cs">Trois façons de découvrir la région.</p><div><div class="act"><img alt="" src="198bcdcf.jpg"><div><h3></h3><p></p><button class="btn p" data-i="0" data-t="cb">Demander cette sortie</button></div></div><div class="act"><img alt="" src="9a6c564d.jpg"><div><h3></h3><p></p><button class="btn p" data-i="1" data-t="cb">Demander cette sortie</button></div></div><div class="act"><img alt="" src="31fba451.jpg"><div><h3></h3><p></p><button class="btn p" data-i="2" data-t="cb">Demander cette sortie</button></div></div></div><p class="note" data-t="cn">Durées, prix et âge minimum à confirmer avec l'agence. Photos d'illustration créées par IA.</p></div></section>
-<section class="book" id="book"><div class="w two"><div><h2 data-t="fh">Réserver une sortie</h2><p class="sub" data-t="fs">Votre message est préparé, il ne reste qu'à l'envoyer.</p></div><div><form id="f"><label class="full"><span data-t="fa">Sortie</span><select id="a"></select></label><label><span data-t="fd">Date</span><input type="date" id="d" required></label><label><span data-t="fp">Personnes</span><input type="number" id="p" min="1" max="30" value="2" required></label><label class="full"><span data-t="fw">Votre hôtel ou quartier (facultatif)</span><input id="w" maxlength="80"></label><button class="btn p"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l1-1.9-2.3-1-1 .9a5 5 0 0 1-2-2l.9-1-1-2.3z" fill="currentColor" stroke="none"/></svg><span data-t="go">Préparer mon message</span></button></form><div class="msg" id="mg" hidden role="status"></div></div></div></section>
+<main><section id="rides"><div class="w"><h2 data-t="ch">Choisissez votre sortie</h2><p class="sub" data-t="cs">Trois façons de découvrir la région.</p><div><div class="act"><img alt="" src="198bcdcf.jpg"><div><h3></h3><p></p><b class="pp"></b><button class="btn p" data-i="0" data-t="cb">Demander cette sortie</button></div></div><div class="act"><img alt="" src="9a6c564d.jpg"><div><h3></h3><p></p><b class="pp"></b><button class="btn p" data-i="1" data-t="cb">Demander cette sortie</button></div></div><div class="act"><img alt="" src="31fba451.jpg"><div><h3></h3><p></p><b class="pp"></b><button class="btn p" data-i="2" data-t="cb">Demander cette sortie</button></div></div></div><p class="note" data-t="cn">Durées, prix et âge minimum à confirmer avec l'agence. Photos d'illustration créées par IA.</p></div></section>
+<section class="gal"><div class="w"><h2 data-t="gh">La région en images</h2><div class="gg"><img alt="" src="0a2f091f.jpg"><img alt="" src="701450fb.jpg"><img alt="" src="ad085aaa.jpg"></div></div></section><section class="book" id="book"><div class="w two"><div><h2 data-t="fh">Réserver une sortie</h2><p class="sub" data-t="fs">Votre message est préparé, il ne reste qu'à l'envoyer.</p></div><div><form id="f"><label class="full"><span data-t="fa">Sortie</span><select id="a"></select></label><label><span data-t="fd">Date</span><input type="date" id="d" required></label><label><span data-t="fp">Personnes</span><input type="number" id="p" min="1" max="30" value="2" required></label><label class="full"><span data-t="tm">Moment</span><select id="t"></select></label><label class="full"><span data-t="fw">Votre hôtel ou quartier (facultatif)</span><input id="w" maxlength="80"></label><div class="tot" id="tot" aria-live="polite"></div><button class="btn p"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l1-1.9-2.3-1-1 .9a5 5 0 0 1-2-2l.9-1-1-2.3z" fill="currentColor" stroke="none"/></svg><span data-t="go">Préparer mon message</span></button></form><p class="ex" data-t="ex">Prix d'exemple, à remplacer par ceux de l'agence.</p><div class="msg" id="mg" hidden role="status"></div></div></div></section>
 <section class="steps"><div class="w two" style="align-items:start"><div><h2 data-t="sh">Votre sortie, étape par étape</h2><p class="sub" data-t="ss">Tout se passe sur WhatsApp, sans compte à créer.</p><ol id="st"></ol></div><div><h2 id="contact" data-t="nm">Votre agence</h2><br><dl><div class="full"><dt data-t="ad">Adresse</dt><dd class="todo" data-t="tbc">À compléter avec l'agence</dd></div><div class="full"><dt data-t="te">Téléphone</dt><dd class="todo" data-t="tbc">À compléter avec l'agence</dd></div><div><dt data-t="ho">Horaires</dt><dd class="todo" data-t="tbc">À compléter avec l'agence</dd></div><div><dt data-t="pr">Tarifs</dt><dd class="todo" data-t="tbc">À compléter avec l'agence</dd></div></dl></div></div></section></main>
-<footer><div class="w" data-t="ft">Maquette réalisée pour présentation. Photos d'illustration créées par IA, à remplacer par celles de l'agence.</div></footer><div class="dock"><a class="btn s" href="#contact" data-t="call">Appeler</a><a class="btn p" href="#book"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l1-1.9-2.3-1-1 .9a5 5 0 0 1-2-2l.9-1-1-2.3z" fill="currentColor" stroke="none"/></svg><span data-t="wa">Réserver</span></a></div><script>const L = { "fr": { "nm": "Votre agence", "f1b": "Vos avis", "demo": "Proposition de site, non officielle. Textes et activités à valider par l'agence.", "h1": "Quad et buggy, entre lac et désert.", "lead": "Au départ de Lalla Takerkoust, près de Marrakech. Choisissez votre sortie et réservez sur WhatsApp.", "cta": "Réserver", "cta2": "Voir les sorties", "f1": "votre note affichée ici", "f2": "pistes du lac et d'Agafay", "f3": "de Marrakech, vers Amizmiz", "f2b": "Lac et désert", "f3b": "Route", "ch": "Choisissez votre sortie", "cs": "Trois façons de découvrir la région.", "cb": "Demander cette sortie", "cn": "Durées, prix et âge minimum à confirmer avec l'agence. Photos d'illustration créées par IA.", "act": [["Quad au lac", "Les pistes autour du lac de Lalla Takerkoust, avec l'Atlas en face."], ["Quad dans le désert d'Agafay", "Une sortie guidée sur les collines de pierre, avec une pause photo et un thé."], ["Buggy, dromadaire et dîner", "Une soirée à Agafay : buggy, dromadaire, puis dîner spectacle."]], "sh": "Votre sortie, étape par étape", "ss": "Tout se passe sur WhatsApp, sans compte à créer.", "st": [["Vous choisissez", "La sortie, la date et le nombre de personnes."], ["L'agence confirme", "Elle répond avec le prix et l'heure de rendez-vous."], ["Vous vous équipez", "Casque et explications avant le départ."], ["Vous partez", "Un guide vous accompagne sur la piste."]], "fh": "Réserver une sortie", "fs": "Votre message est préparé, il ne reste qu'à l'envoyer.", "fa": "Sortie", "fd": "Date", "fp": "Personnes", "fw": "Votre hôtel ou quartier (facultatif)", "go": "Préparer mon message", "ad": "Adresse", "te": "Téléphone", "ho": "Horaires", "pr": "Tarifs", "tbc": "À compléter avec l'agence", "map": "Voir l'itinéraire", "call": "Appeler", "wa": "Réserver", "ft": "Maquette réalisée pour présentation. Photos d'illustration créées par IA, à remplacer par celles de l'agence.", "pv": "Aperçu du message. Sur le vrai site, WhatsApp s'ouvre directement." }, "en": { "nm": "Your agency", "f1b": "Your reviews", "demo": "Website proposal, not official. Text and activities to be approved by the agency.", "h1": "Quad and buggy rides, from lake to desert.", "lead": "Starting in Lalla Takerkoust, near Marrakech. Pick your ride and book on WhatsApp.", "cta": "Book now", "cta2": "See the rides", "f1": "your rating shown here", "f2": "lakeside and Agafay trails", "f3": "from Marrakech, towards Amizmiz", "f2b": "Lake and desert", "f3b": "By road", "ch": "Choose your ride", "cs": "Three ways to see the area.", "cb": "Ask about this ride", "cn": "Durations, prices and minimum age to be confirmed with the agency. Illustration photos made with AI.", "act": [["Quad by the lake", "Trails around Lalla Takerkoust lake, facing the Atlas mountains."], ["Quad in the Agafay desert", "A guided ride over the stone hills, with a photo stop and mint tea."], ["Buggy, camel and dinner", "An evening in Agafay: buggy, camel ride, then dinner and a show."]], "sh": "Your ride, step by step", "ss": "Everything happens on WhatsApp, with no account to create.", "st": [["You choose", "The ride, the date and the number of people."], ["The agency confirms", "They reply with the price and meeting time."], ["You gear up", "Helmet and a briefing before you leave."], ["You ride", "A guide leads you along the trail."]], "fh": "Book a ride", "fs": "Your message is written for you. All you do is send it.", "fa": "Ride", "fd": "Date", "fp": "People", "fw": "Your hotel or area (optional)", "go": "Prepare my message", "ad": "Address", "te": "Phone", "ho": "Opening hours", "pr": "Prices", "tbc": "To be added with the agency", "map": "Get directions", "call": "Call", "wa": "Book now", "ft": "Mock-up for presentation. Illustration photos made with AI, to be replaced with the agency's own.", "pv": "Message preview. On the live site, WhatsApp opens directly." }, "ar": { "nm": "اسم وكالتكم", "f1b": "تقييماتكم", "demo": "مقترح موقع غير رسمي. النصوص والأنشطة تحتاج إلى موافقة الوكالة.", "h1": "كواد وبوغي بين البحيرة والصحراء.", "lead": "الانطلاق من لالة تاكركوست، قرب مراكش. اختر جولتك واحجز عبر واتساب.", "cta": "احجز الآن", "cta2": "شاهد الجولات", "f1": "يظهر تقييمكم هنا", "f2": "مسارات البحيرة وأكفاي", "f3": "من مراكش نحو أمزميز", "f2b": "بحيرة وصحراء", "f3b": "الطريق", "ch": "اختر جولتك", "cs": "ثلاث طرق لاكتشاف المنطقة.", "cb": "اطلب هذه الجولة", "cn": "المدة والأثمنة والسن الأدنى تُؤكد مع الوكالة. الصور توضيحية ومنشأة بالذكاء الاصطناعي.", "act": [["كواد حول البحيرة", "مسارات حول بحيرة لالة تاكركوست، وجبال الأطلس أمامك."], ["كواد في صحراء أكفاي", "جولة مع مرشد بين التلال الحجرية، مع وقفة للصور وكأس شاي."], ["بوغي وجمل وعشاء", "أمسية في أكفاي: بوغي، ركوب الجمل، ثم عشاء وعرض."]], "sh": "جولتك خطوة بخطوة", "ss": "كل شيء عبر واتساب، بدون إنشاء حساب.", "st": [["تختار", "الجولة والتاريخ وعدد الأشخاص."], ["الوكالة تؤكد", "تجيبك بالثمن وموعد اللقاء."], ["تتجهز", "خوذة وشرح قبل الانطلاق."], ["تنطلق", "مرشد يرافقك في المسار."]], "fh": "احجز جولة", "fs": "الرسالة مكتوبة وجاهزة، ما عليك إلا إرسالها.", "fa": "الجولة", "fd": "التاريخ", "fp": "الأشخاص", "fw": "الفندق أو الحي (اختياري)", "go": "حضّر رسالتي", "ad": "العنوان", "te": "الهاتف", "ho": "أوقات العمل", "pr": "الأثمنة", "tbc": "تُستكمل مع الوكالة", "map": "عرض الطريق", "call": "اتصل", "wa": "احجز الآن", "ft": "نموذج للعرض فقط. الصور توضيحية ومنشأة بالذكاء الاصطناعي، وتُستبدل بصور الوكالة.", "pv": "معاينة الرسالة. في الموقع الحقيقي يُفتح واتساب مباشرة." } };
+<footer><div class="w" data-t="ft">Maquette réalisée pour présentation. Photos d'illustration créées par IA, à remplacer par celles de l'agence.</div></footer><div class="dock"><a class="btn s" href="#contact" data-t="call">Appeler</a><a class="btn p" href="#book"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l1-1.9-2.3-1-1 .9a5 5 0 0 1-2-2l.9-1-1-2.3z" fill="currentColor" stroke="none"/></svg><span data-t="wa">Réserver</span></a></div><script>const L = { "fr": { "gh": "La région en images", "tm": "Moment", "times": ["Matin", "Après-midi", "Coucher du soleil"], "pp": "par personne", "tt": "Total", "ex": "Prix d'exemple, à remplacer par ceux de l'agence.", "nm": "Votre agence", "f1b": "Vos avis", "demo": "Proposition de site, non officielle. Textes et activités à valider par l'agence.", "h1": "Quad et buggy, entre lac et désert.", "lead": "Au départ de Lalla Takerkoust, près de Marrakech. Choisissez votre sortie et réservez sur WhatsApp.", "cta": "Réserver", "cta2": "Voir les sorties", "f1": "votre note affichée ici", "f2": "pistes du lac et d'Agafay", "f3": "de Marrakech, vers Amizmiz", "f2b": "Lac et désert", "f3b": "Route", "ch": "Choisissez votre sortie", "cs": "Trois façons de découvrir la région.", "cb": "Demander cette sortie", "cn": "Durées, prix et âge minimum à confirmer avec l'agence. Photos d'illustration créées par IA.", "act": [["Quad au lac", "Les pistes autour du lac de Lalla Takerkoust, avec l'Atlas en face."], ["Quad dans le désert d'Agafay", "Une sortie guidée sur les collines de pierre, avec une pause photo et un thé."], ["Buggy, dromadaire et dîner", "Une soirée à Agafay : buggy, dromadaire, puis dîner spectacle."]], "sh": "Votre sortie, étape par étape", "ss": "Tout se passe sur WhatsApp, sans compte à créer.", "st": [["Vous choisissez", "La sortie, la date et le nombre de personnes."], ["L'agence confirme", "Elle répond avec le prix et l'heure de rendez-vous."], ["Vous vous équipez", "Casque et explications avant le départ."], ["Vous partez", "Un guide vous accompagne sur la piste."]], "fh": "Réserver une sortie", "fs": "Votre message est préparé, il ne reste qu'à l'envoyer.", "fa": "Sortie", "fd": "Date", "fp": "Personnes", "fw": "Votre hôtel ou quartier (facultatif)", "go": "Préparer mon message", "ad": "Adresse", "te": "Téléphone", "ho": "Horaires", "pr": "Tarifs", "tbc": "À compléter avec l'agence", "map": "Voir l'itinéraire", "call": "Appeler", "wa": "Réserver", "ft": "Maquette réalisée pour présentation. Photos d'illustration créées par IA, à remplacer par celles de l'agence.", "pv": "Aperçu du message. Sur le vrai site, WhatsApp s'ouvre directement." }, "en": { "gh": "See the region", "tm": "Time of day", "times": ["Morning", "Afternoon", "Sunset"], "pp": "per person", "tt": "Total", "ex": "Example prices, to be replaced with the agency's own.", "nm": "Your agency", "f1b": "Your reviews", "demo": "Website proposal, not official. Text and activities to be approved by the agency.", "h1": "Quad and buggy rides, from lake to desert.", "lead": "Starting in Lalla Takerkoust, near Marrakech. Pick your ride and book on WhatsApp.", "cta": "Book now", "cta2": "See the rides", "f1": "your rating shown here", "f2": "lakeside and Agafay trails", "f3": "from Marrakech, towards Amizmiz", "f2b": "Lake and desert", "f3b": "By road", "ch": "Choose your ride", "cs": "Three ways to see the area.", "cb": "Ask about this ride", "cn": "Durations, prices and minimum age to be confirmed with the agency. Illustration photos made with AI.", "act": [["Quad by the lake", "Trails around Lalla Takerkoust lake, facing the Atlas mountains."], ["Quad in the Agafay desert", "A guided ride over the stone hills, with a photo stop and mint tea."], ["Buggy, camel and dinner", "An evening in Agafay: buggy, camel ride, then dinner and a show."]], "sh": "Your ride, step by step", "ss": "Everything happens on WhatsApp, with no account to create.", "st": [["You choose", "The ride, the date and the number of people."], ["The agency confirms", "They reply with the price and meeting time."], ["You gear up", "Helmet and a briefing before you leave."], ["You ride", "A guide leads you along the trail."]], "fh": "Book a ride", "fs": "Your message is written for you. All you do is send it.", "fa": "Ride", "fd": "Date", "fp": "People", "fw": "Your hotel or area (optional)", "go": "Prepare my message", "ad": "Address", "te": "Phone", "ho": "Opening hours", "pr": "Prices", "tbc": "To be added with the agency", "map": "Get directions", "call": "Call", "wa": "Book now", "ft": "Mock-up for presentation. Illustration photos made with AI, to be replaced with the agency's own.", "pv": "Message preview. On the live site, WhatsApp opens directly." }, "ar": { "gh": "المنطقة بالصور", "tm": "الوقت", "times": ["صباحاً", "بعد الزوال", "عند الغروب"], "pp": "للشخص", "tt": "المجموع", "ex": "أثمنة للمثال، تُستبدل بأثمنة الوكالة.", "nm": "اسم وكالتكم", "f1b": "تقييماتكم", "demo": "مقترح موقع غير رسمي. النصوص والأنشطة تحتاج إلى موافقة الوكالة.", "h1": "كواد وبوغي بين البحيرة والصحراء.", "lead": "الانطلاق من لالة تاكركوست، قرب مراكش. اختر جولتك واحجز عبر واتساب.", "cta": "احجز الآن", "cta2": "شاهد الجولات", "f1": "يظهر تقييمكم هنا", "f2": "مسارات البحيرة وأكفاي", "f3": "من مراكش نحو أمزميز", "f2b": "بحيرة وصحراء", "f3b": "الطريق", "ch": "اختر جولتك", "cs": "ثلاث طرق لاكتشاف المنطقة.", "cb": "اطلب هذه الجولة", "cn": "المدة والأثمنة والسن الأدنى تُؤكد مع الوكالة. الصور توضيحية ومنشأة بالذكاء الاصطناعي.", "act": [["كواد حول البحيرة", "مسارات حول بحيرة لالة تاكركوست، وجبال الأطلس أمامك."], ["كواد في صحراء أكفاي", "جولة مع مرشد بين التلال الحجرية، مع وقفة للصور وكأس شاي."], ["بوغي وجمل وعشاء", "أمسية في أكفاي: بوغي، ركوب الجمل، ثم عشاء وعرض."]], "sh": "جولتك خطوة بخطوة", "ss": "كل شيء عبر واتساب، بدون إنشاء حساب.", "st": [["تختار", "الجولة والتاريخ وعدد الأشخاص."], ["الوكالة تؤكد", "تجيبك بالثمن وموعد اللقاء."], ["تتجهز", "خوذة وشرح قبل الانطلاق."], ["تنطلق", "مرشد يرافقك في المسار."]], "fh": "احجز جولة", "fs": "الرسالة مكتوبة وجاهزة، ما عليك إلا إرسالها.", "fa": "الجولة", "fd": "التاريخ", "fp": "الأشخاص", "fw": "الفندق أو الحي (اختياري)", "go": "حضّر رسالتي", "ad": "العنوان", "te": "الهاتف", "ho": "أوقات العمل", "pr": "الأثمنة", "tbc": "تُستكمل مع الوكالة", "map": "عرض الطريق", "call": "اتصل", "wa": "احجز الآن", "ft": "نموذج للعرض فقط. الصور توضيحية ومنشأة بالذكاء الاصطناعي، وتُستبدل بصور الوكالة.", "pv": "معاينة الرسالة. في الموقع الحقيقي يُفتح واتساب مباشرة." }, "es": { "gh": "La región en imágenes", "tm": "Momento", "times": ["Mañana", "Tarde", "Atardecer"], "pp": "por persona", "tt": "Total", "ex": "Precios de ejemplo, se sustituirán por los de la agencia.", "nm": "Su agencia", "f1b": "Sus reseñas", "demo": "Propuesta de sitio, no oficial. Textos y actividades pendientes de aprobación de la agencia.", "h1": "Quad y buggy, entre lago y desierto.", "lead": "Salida desde Lalla Takerkoust, cerca de Marrakech. Elija su salida y reserve por WhatsApp.", "cta": "Reservar", "cta2": "Ver las salidas", "f1": "su nota se muestra aquí", "f2": "pistas del lago y de Agafay", "f3": "desde Marrakech, hacia Amizmiz", "f2b": "Lago y desierto", "f3b": "Carretera", "ch": "Elija su salida", "cs": "Tres maneras de descubrir la región.", "cb": "Pedir esta salida", "cn": "Duración, precios y edad mínima por confirmar con la agencia. Fotos ilustrativas creadas con IA.", "act": [["Quad en el lago", "Pistas alrededor del lago de Lalla Takerkoust, frente al Atlas."], ["Quad en el desierto de Agafay", "Una salida con guía por las colinas de piedra, con pausa para fotos y té."], ["Buggy, dromedario y cena", "Una velada en Agafay: buggy, dromedario y cena con espectáculo."]], "sh": "Su salida, paso a paso", "ss": "Todo se hace por WhatsApp, sin crear una cuenta.", "st": [["Usted elige", "La salida, la fecha y el número de personas."], ["La agencia confirma", "Responde con el precio y la hora de encuentro."], ["Se equipa", "Casco y explicaciones antes de salir."], ["En marcha", "Un guía le acompaña por la pista."]], "fh": "Reservar una salida", "fs": "Su mensaje queda preparado, solo tiene que enviarlo.", "fa": "Salida", "fd": "Fecha", "fp": "Personas", "fw": "Su hotel o barrio (opcional)", "go": "Preparar mi mensaje", "ad": "Dirección", "te": "Teléfono", "ho": "Horario", "pr": "Precios", "tbc": "Por completar con la agencia", "map": "", "call": "Llamar", "wa": "Reservar", "ft": "Maqueta para presentación. Fotos ilustrativas creadas con IA, se sustituirán por las de la agencia.", "pv": "Vista previa del mensaje. En el sitio real, WhatsApp se abre directamente." } };
 let l = "fr";
+const P = [350, 450, 900], dh = (n2) => String(n2).replace(/\B(?=(\d{3})+$)/g, " ") + (l == "ar" ? " درهم" : " DH"), pe = (n2) => ({ fr: n2 > 1 ? n2 + " personnes" : "1 personne", en: n2 > 1 ? n2 + " people" : "1 person", es: n2 > 1 ? n2 + " personas" : "1 persona", ar: n2 == 1 ? "شخص واحد" : n2 == 2 ? "شخصان" : n2 < 11 ? n2 + " أشخاص" : n2 + " شخصاً" })[l], cnt = () => {
+  const p = +$("p").value, k = P[$("a").selectedIndex];
+  $("tot").innerHTML = Number.isInteger(p) && p > 0 && p < 31 ? `<span>${L[l].tt}<small>${pe(p)} × ${dh(k)}</small></span><strong>${dh(p * k)}</strong>` : "";
+};
 const $ = (x) => document.getElementById(x), q = (s) => [...document.querySelectorAll(s)];
 function go() {
   const t = L[l], k = Math.max(0, $("a").selectedIndex);
@@ -637,6 +728,13 @@ function go() {
   });
   $("a").innerHTML = t.act.map((x) => `<option>${x[0]}</option>`).join("");
   $("a").selectedIndex = k;
+  {
+    const z = Math.max(0, $("t").selectedIndex);
+    $("t").innerHTML = t.times.map((x) => `<option>${x}</option>`).join("");
+    $("t").selectedIndex = z;
+  }
+  q(".pp").forEach((e, i) => e.innerHTML = `${dh(P[i])} <small>${t.pp}</small>`);
+  cnt();
   $("st").innerHTML = t.st.map((s, n2) => `<li><span class="n">${n2 + 1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join("");
   $("mg").hidden = true;
 }
@@ -650,13 +748,19 @@ q("[data-l]").forEach((b) => b.onclick = () => {
 });
 q("[data-i]").forEach((b) => b.onclick = () => {
   $("a").selectedIndex = b.dataset.i;
+  cnt();
   $("mg").hidden = true;
   $("book").scrollIntoView();
 });
+$("f").oninput = () => {
+  $("mg").hidden = true;
+  cnt();
+};
 $("f").onsubmit = (e) => {
   e.preventDefault();
   const a = $("a").value, d = $("d").value.split("-").reverse().join("/"), p = +$("p").value, w = $("w").value.trim(), m = $("mg");
-  m.textContent = { fr: `Bonjour, je souhaite réserver : ${a}, le ${d}, pour ${p} personne${p > 1 ? "s" : ""}.${w ? " Je loge à : " + w + "." : ""} Quel est le prix, et à quelle heure ?`, en: `Hello, I would like to book: ${a}, on ${d}, for ${p} ${p > 1 ? "people" : "person"}.${w ? " I am staying at: " + w + "." : ""} What is the price, and what time?`, ar: `السلام عليكم، أريد حجز: ${a}، يوم ${d}، عدد الأشخاص: ${p}.${w ? " مكان الإقامة: " + w + "." : ""} كم الثمن ومتى الموعد؟` }[l];
+  const h = $("t").value, x = dh(p * P[$("a").selectedIndex]);
+  m.textContent = { fr: `Bonjour, je souhaite réserver : ${a}, le ${d} (${h.toLowerCase()}), pour ${pe(p)}.${w ? " Je loge à : " + w + "." : ""} Total : ${x}. Est-ce disponible ?`, en: `Hello, I would like to book: ${a}, on ${d} (${h.toLowerCase()}), for ${pe(p)}.${w ? " I am staying at: " + w + "." : ""} Total: ${x}. Is it available?`, es: `Hola, quiero reservar: ${a}, el ${d} (${h.toLowerCase()}), para ${pe(p)}.${w ? " Me alojo en: " + w + "." : ""} Total: ${x}. ¿Está disponible?`, ar: `السلام عليكم، أريد حجز: ${a}، يوم ${d} (${h})، ${pe(p)}.${w ? " مكان الإقامة: " + w + "." : ""} المجموع: ${x}. هل هو متوفر؟` }[l];
   const s = document.createElement("small");
   s.textContent = L[l].pv;
   m.append(s);
