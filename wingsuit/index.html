@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Canyon Wingsuit</title>
+<meta name="claude:search" content="A 3D wingsuit flying game that runs in the browser on phones and computers. The player glides through a mountain canyon with a river, waterfalls and pine forest, flies through rings, skims the cliffs for points, then opens a parachute and lands on a target. Bird and wind sounds.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Barlow+Condensed:ital,wght@1,700&display=swap">
+<style>
+:root{color-scheme:dark;--red:#f0401f;--ink:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#8fb4d4;color:var(--ink);font:500 16px/1.5 Barlow,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.lay{position:fixed;inset:0;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));pointer-events:none;transition:opacity .35s}
+.off{opacity:0;visibility:hidden}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:400;line-height:1.05;margin:0;text-shadow:0 3px 22px #0b213a88}
+#menu{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px;background:linear-gradient(0deg,#0a1a2bd9,#0a1a2b55 42%,transparent 68%)}
+#menu h1{font-size:clamp(56px,13vw,128px)}#menu p{margin:0;max-width:34ch;font-size:18px}
+button{font:700 18px/1 Barlow,sans-serif;color:#fff;background:#0c1f33b8;border:0;border-radius:14px;min-height:50px;padding:0 22px;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.go{background:var(--red);font:400 30px/1 "Barlow Condensed",Barlow,sans-serif;min-height:68px;padding:0 44px;border-radius:18px;box-shadow:0 10px 34px #f0401f66}
+.go[disabled]{background:#0c1f33b8;box-shadow:none}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.how{font-size:15px;color:#e6eef6}
+#hud b{font:400 40px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.st{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));text-shadow:0 1px 10px #0b213acc;line-height:1.1}.st span{display:block;font-size:14px}
+#s1{left:max(18px,env(safe-area-inset-left))}#s2{left:calc(max(18px,env(safe-area-inset-left)) + 118px)}
+#top{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));text-shadow:0 1px 10px #0b213acc}#top span{display:block;font-size:15px}
+#tools{position:absolute;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));display:flex;gap:8px}#tools button{min-width:48px;padding:0 12px;font-size:15px;min-height:46px}
+#bar{position:absolute;top:0;inset-inline:0;height:4px;background:#ffffff33}#bar i{display:block;height:100%;width:0;background:var(--red)}
+#chute{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));min-height:76px;border-radius:22px;font-size:19px}
+#chute.hot{background:var(--red);animation:p 1s infinite}@keyframes p{50%{transform:scale(1.07)}}
+#msg{position:absolute;top:21%;inset-inline:0;text-align:center;font:400 clamp(30px,7vw,54px)/1.1 "Barlow Condensed",sans-serif;text-shadow:0 3px 20px #0b213acc;opacity:0;transition:opacity .25s}
+#stick{position:absolute;width:128px;height:128px;margin:-64px;border:2px solid #ffffff66;border-radius:50%;opacity:0;left:0;top:0}#stick i{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#ffffffb0}
+#end{display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;background:#0a1a2b99}#end h2{font-size:clamp(44px,10vw,84px)}#end b{font:400 64px/1 "Barlow Condensed",sans-serif;color:#ffd23f}#end p{margin:0;font-size:18px}
+#fl{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#chute.hot{animation:none}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud" class="lay off"><div id="bar"><i></i></div><div id="top"><b id="sc">0</b><span id="rg"></span></div><div id="tools"><button id="pz" aria-label="Pause">Pause</button><button id="mu" aria-label="Sound">Sound</button></div>
+<div id="msg" role="status"></div><div class="st" id="s1"><b id="sp">0</b><span>km/h</span></div><div class="st" id="s2"><b id="al">0</b><span>m altitude</span></div><div id="stick"><i></i></div><button id="chute">Parachute</button></div>
+<div id="menu" class="lay"><h1>Canyon Wingsuit</h1><p>Jump between the mountains, fly through the rings, and land your parachute on the target.</p><div class="row"><button class="go" id="go" disabled>Loading 0%</button><button id="inv">Drag up: dive</button><button id="qu">Quality: auto</button></div><div class="how" id="how"></div></div>
+<div id="end" class="lay off"><h2 id="et"></h2><b id="es"></b><p id="ed"></p><div class="row" style="justify-content:center"><button class="go" id="ag">Fly again</button><button id="ck">From last ring</button></div></div><div id="fl"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module" src="game.js"></script>
+</body></html>
