@@ -1,0 +1,666 @@
+<!DOCTYPE html><html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Maquette site quad</title><meta name="claude:search" content="A sample website for a quad and buggy agency near Marrakech, in French, English and Arabic. The visitor picks a ride, a date and the number of people, then previews the WhatsApp message. Dark blue and orange with desert pictures."><style>@font-face {
+  font-family: Cairo;
+  font-weight: 700;
+  src: url(86ff08bb.ttf);
+}
+@font-face {
+  font-family: Cairo;
+  font-weight: 900;
+  src: url(18dbd05c.ttf);
+}
+:root {
+  --ink:#15171c;
+  --red:#14242e;
+  --wa:#ff7a1f;
+  --mut:#5b616b;
+  --line:#e2e3e6;
+  --road:#1d2026;
+  --y:#ffc62b;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+body {
+  font:
+    700 17px/1.6 Cairo,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: #fff;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font-weight: 900;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+a {
+  color: inherit;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+.w {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 20px;
+}
+[hidden] {
+  display: none !important;
+}
+.demo {
+  background: #000;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  padding: 6px 14px;
+}
+.hero {
+  position: relative;
+  min-height: min(780px, 88svh);
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  background: #222 url(afdd806b.jpg) 50% 60%/cover;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12, 13, 17, .78) 0,
+      rgba(12, 13, 17, .5) 42%,
+      rgba(12, 13, 17, 0) 68%,
+      rgba(12, 13, 17, .45) 100%);
+}
+.hero > * {
+  position: relative;
+  width: 100%;
+}
+.hero > .w {
+  margin-top: 0;
+  margin-bottom: 0;
+  align-self: center;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+.logo {
+  font: 900 20px/1.2 Cairo;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.logo svg {
+  flex: none;
+}
+nav.w {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+.lang {
+  background: rgba(20, 18, 14, .72);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, .65);
+  font-size: 15px;
+  padding: 8px 16px;
+  min-height: 44px;
+}
+.in {
+  padding-top: clamp(18px, 5vh, 64px);
+}
+.hero h1 {
+  font-size: clamp(38px, 9.4vw, 76px);
+  max-width: 11.5em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .35);
+}
+.hero p {
+  font-size: clamp(17px, 2vw, 20px);
+  max-width: 31em;
+  margin-top: 14px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .5);
+}
+button,
+.btn {
+  font: 900 17px/1.2 Cairo, sans-serif;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 22px;
+  min-height: 52px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.p {
+  background: var(--wa);
+  color: #14242e;
+}
+.p:hover {
+  background: #ff9447;
+}
+.s {
+  background: #fff;
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--y);
+  outline-offset: 3px;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 24px;
+}
+.facts {
+  background: var(--red);
+  color: #fff;
+}
+.facts .w {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.facts b {
+  display: block;
+  font: 900 clamp(21px, 3.4vw, 34px)/1.15 Cairo;
+}
+.facts span {
+  font-size: clamp(13px, 1.6vw, 17px);
+  line-height: 1.35;
+  display: block;
+}
+section {
+  padding: clamp(52px, 7vw, 92px) 0;
+}
+h2 {
+  font-size: clamp(29px, 5vw, 46px);
+}
+.sub {
+  color: var(--mut);
+  max-width: 36em;
+  margin: 10px 0 28px;
+}
+.cat {
+  display: grid;
+  grid-template-columns: 52px 76px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 15px 0;
+  border-top: 1.5px solid var(--line);
+  font-size: 20px;
+}
+.cat:last-child {
+  border-bottom: 1.5px solid var(--line);
+}
+.cat b {
+  font: 900 40px/1 Cairo;
+  color: var(--red);
+}
+.cat svg {
+  width: 66px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.cat circle {
+  fill: #fff;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 70px);
+  align-items: center;
+}
+.ph {
+  width: 100%;
+  aspect-ratio: 5/4;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.steps {
+  background: #f3f3f4;
+}
+ol {
+  list-style: none;
+  padding: 0;
+}
+ol li {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 16px;
+  padding-bottom: 22px;
+  position: relative;
+}
+ol li:not(:last-child):before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 21px;
+  top: 44px;
+  bottom: 0;
+  border-inline-start: 4px dashed #b9bbc1;
+}
+.n {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 20px;
+}
+ol h3 {
+  font-size: 20px;
+  margin: 3px 0;
+}
+ol p {
+  color: var(--mut);
+}
+.quiz {
+  background: var(--road);
+  color: #fff;
+}
+.quiz .sub {
+  color: #c6cad1;
+}
+.q {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 44px;
+  align-items: center;
+}
+.q svg {
+  width: 100%;
+  max-width: 270px;
+  display: block;
+  margin: auto;
+}
+.ans {
+  display: grid;
+  gap: 11px;
+}
+.ans button {
+  background: #343943;
+  color: #fff;
+  justify-content: flex-start;
+  text-align: start;
+}
+.ans button:hover {
+  background: #414754;
+}
+.ans .ok {
+  background: #0c7a4d !important;
+}
+.ans .no {
+  background: var(--red) !important;
+}
+.bar {
+  height: 6px;
+  background: #3c414b;
+  border-radius: 9px;
+  margin-bottom: 28px;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--y);
+  border-radius: 9px;
+  transition: width .3s;
+}
+.res {
+  font: 900 24px/1.35 Cairo;
+}
+.con .two {
+  align-items: start;
+}
+label {
+  display: block;
+  margin-bottom: 15px;
+}
+input,
+select {
+  width: 100%;
+  font: 700 17px Cairo, sans-serif;
+  padding: 12px 14px;
+  border: 2px solid #a2a7b0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  margin-top: 5px;
+  min-height: 52px;
+}
+form .btn {
+  width: 100%;
+}
+.msg {
+  background: #dcf5d4;
+  border-radius: 14px;
+  padding: 15px 18px;
+  margin-top: 16px;
+}
+.msg small {
+  display: block;
+  color: #46604a;
+  margin-top: 7px;
+}
+.side .ph {
+  aspect-ratio: 16/10;
+  margin-bottom: 22px;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+dt {
+  color: var(--mut);
+  font-size: 15px;
+}
+dd {
+  margin: 0;
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.full {
+  grid-column: 1/-1;
+}
+.todo {
+  color: #8a5500;
+}
+.map {
+  background: #eeeff1;
+  width: 100%;
+  margin-top: 20px;
+}
+footer {
+  background: #0e0f12;
+  color: #b9bec7;
+  font-size: 14px;
+  padding: 26px 0;
+}
+.dock {
+  display: none;
+}
+@media (min-width: 761px) {
+  .hero {
+    height: 700px;
+    min-height: 0;
+    background-color: #14242e;
+    background-size: auto 100%;
+    background-position: 100% 50%;
+  }
+  .hero:before {
+    background:
+      linear-gradient(
+        270deg,
+        rgba(20, 36, 46, .12) 0,
+        rgba(20, 36, 46, .12) 480px,
+        #14242e 1012px);
+  }
+  [dir=rtl] .hero {
+    background-position: 0 50%;
+  }
+  [dir=rtl] .hero:before {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(20, 36, 46, .12) 0,
+        rgba(20, 36, 46, .12) 480px,
+        #14242e 1012px);
+  }
+  .in {
+    padding-top: 70px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 5vw, 66px);
+    max-width: 8.6em;
+  }
+  .hero p {
+    max-width: 23em;
+  }
+}
+@media (max-width: 760px) {
+  .hero .cta {
+    display: none;
+  }
+  .in {
+    padding-top: 6px;
+  }
+  .two,
+  .q {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .q svg {
+    max-width: 165px;
+  }
+  .hero {
+    min-height: 88svh;
+    background-color: #14242e;
+    background-size: auto 62%;
+    background-position: 78% 100%;
+  }
+  .hero:before {
+    background:
+      linear-gradient(
+        180deg,
+        #14242e 0,
+        #14242e 39%,
+        rgba(20, 36, 46, .35) 52%,
+        rgba(20, 36, 46, 0) 64%);
+  }
+  .dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+    border-top: 1.5px solid var(--line);
+  }
+  .dock .btn {
+    padding: 12px 8px;
+    font-size: 16px;
+  }
+  .dock .s {
+    background: #eeeff1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bar i {
+    transition: none;
+  }
+}
+.n {
+  background: #ff7a1f;
+  color: #14242e;
+}
+.logo {
+  direction: ltr;
+  font-size: 22px;
+  line-height: 1.05;
+}
+.logo small {
+  display: block;
+  font-size: 14px;
+  color: #ffb27a;
+}
+.langs {
+  display: flex;
+  gap: 4px;
+  direction: ltr;
+}
+.langs button {
+  background: rgba(12, 22, 29, .72);
+  color: #fff;
+  font-size: 15px;
+  padding: 8px 11px;
+  min-height: 44px;
+  border-radius: 10px;
+}
+.langs [aria-pressed=true] {
+  background: #fff;
+  color: #14242e;
+}
+.facts {
+  background: #ff7a1f;
+  color: #14242e;
+}
+.act {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  background: #14242e;
+  color: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.act img {
+  width: 100%;
+  height: 100%;
+  min-height: 330px;
+  max-height: 440px;
+  object-fit: cover;
+}
+.act > div {
+  padding: clamp(24px, 4vw, 52px);
+  align-self: center;
+}
+.act h3 {
+  font-size: clamp(27px, 3.6vw, 40px);
+}
+.act p {
+  margin: 12px 0 22px;
+  font-size: 18px;
+  color: #d5dfe5;
+}
+@media (min-width: 761px) {
+  .act:nth-of-type(even) > img {
+    order: 2;
+  }
+}
+.book {
+  background: #14242e;
+  color: #fff;
+}
+.book .sub {
+  color: #bccad3;
+}
+.book form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.book label {
+  margin: 0;
+}
+.book .full,
+.book form .btn {
+  grid-column: 1/-1;
+}
+.book input,
+.book select {
+  border-color: #fff;
+}
+.msg {
+  color: #15171c;
+}
+.note {
+  color: var(--mut);
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .act {
+    grid-template-columns: 1fr;
+  }
+  .act img {
+    min-height: 0;
+    max-height: 270px;
+  }
+  .act .btn {
+    width: 100%;
+  }
+}
+</style></head><body><div class="demo" data-t="demo">Proposition de site, non officielle. Textes et activités à valider par l'agence.</div><header class="hero"><nav class="w"><div class="logo"><span><span data-t="nm">Votre agence</span><small>Marrakech</small></span></div><div class="langs"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="ar">ع</button></div></nav><div class="w in"><h1 data-t="h1">Quad et buggy, entre lac et désert.</h1><p data-t="lead">Au départ de Lalla Takerkoust, près de Marrakech. Choisissez votre sortie et réservez sur WhatsApp.</p><div class="cta"><a class="btn p" href="#book"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l1-1.9-2.3-1-1 .9a5 5 0 0 1-2-2l.9-1-1-2.3z" fill="currentColor" stroke="none"/></svg><span data-t="cta">Réserver</span></a><a class="btn s" href="#rides" data-t="cta2">Voir les sorties</a></div></div></header>
+<div class="facts"><div class="w"><div><b data-t="f1b">Vos avis</b><span data-t="f1">votre note affichée ici</span></div><div><b data-t="f2b">Lac et désert</b><span data-t="f2">pistes du lac et d'Agafay</span></div><div><b data-t="f3b">Route</b><span data-t="f3">de Marrakech, vers Amizmiz</span></div></div></div>
+<main><section id="rides"><div class="w"><h2 data-t="ch">Choisissez votre sortie</h2><p class="sub" data-t="cs">Trois façons de découvrir la région.</p><div><div class="act"><img alt="" src="198bcdcf.jpg"><div><h3></h3><p></p><button class="btn p" data-i="0" data-t="cb">Demander cette sortie</button></div></div><div class="act"><img alt="" src="9a6c564d.jpg"><div><h3></h3><p></p><button class="btn p" data-i="1" data-t="cb">Demander cette sortie</button></div></div><div class="act"><img alt="" src="31fba451.jpg"><div><h3></h3><p></p><button class="btn p" data-i="2" data-t="cb">Demander cette sortie</button></div></div></div><p class="note" data-t="cn">Durées, prix et âge minimum à confirmer avec l'agence. Photos d'illustration créées par IA.</p></div></section>
+<section class="book" id="book"><div class="w two"><div><h2 data-t="fh">Réserver une sortie</h2><p class="sub" data-t="fs">Votre message est préparé, il ne reste qu'à l'envoyer.</p></div><div><form id="f"><label class="full"><span data-t="fa">Sortie</span><select id="a"></select></label><label><span data-t="fd">Date</span><input type="date" id="d" required></label><label><span data-t="fp">Personnes</span><input type="number" id="p" min="1" max="30" value="2" required></label><label class="full"><span data-t="fw">Votre hôtel ou quartier (facultatif)</span><input id="w" maxlength="80"></label><button class="btn p"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l1-1.9-2.3-1-1 .9a5 5 0 0 1-2-2l.9-1-1-2.3z" fill="currentColor" stroke="none"/></svg><span data-t="go">Préparer mon message</span></button></form><div class="msg" id="mg" hidden role="status"></div></div></div></section>
+<section class="steps"><div class="w two" style="align-items:start"><div><h2 data-t="sh">Votre sortie, étape par étape</h2><p class="sub" data-t="ss">Tout se passe sur WhatsApp, sans compte à créer.</p><ol id="st"></ol></div><div><h2 id="contact" data-t="nm">Votre agence</h2><br><dl><div class="full"><dt data-t="ad">Adresse</dt><dd class="todo" data-t="tbc">À compléter avec l'agence</dd></div><div class="full"><dt data-t="te">Téléphone</dt><dd class="todo" data-t="tbc">À compléter avec l'agence</dd></div><div><dt data-t="ho">Horaires</dt><dd class="todo" data-t="tbc">À compléter avec l'agence</dd></div><div><dt data-t="pr">Tarifs</dt><dd class="todo" data-t="tbc">À compléter avec l'agence</dd></div></dl></div></div></section></main>
+<footer><div class="w" data-t="ft">Maquette réalisée pour présentation. Photos d'illustration créées par IA, à remplacer par celles de l'agence.</div></footer><div class="dock"><a class="btn s" href="#contact" data-t="call">Appeler</a><a class="btn p" href="#book"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l1-1.9-2.3-1-1 .9a5 5 0 0 1-2-2l.9-1-1-2.3z" fill="currentColor" stroke="none"/></svg><span data-t="wa">Réserver</span></a></div><script>const L = { "fr": { "nm": "Votre agence", "f1b": "Vos avis", "demo": "Proposition de site, non officielle. Textes et activités à valider par l'agence.", "h1": "Quad et buggy, entre lac et désert.", "lead": "Au départ de Lalla Takerkoust, près de Marrakech. Choisissez votre sortie et réservez sur WhatsApp.", "cta": "Réserver", "cta2": "Voir les sorties", "f1": "votre note affichée ici", "f2": "pistes du lac et d'Agafay", "f3": "de Marrakech, vers Amizmiz", "f2b": "Lac et désert", "f3b": "Route", "ch": "Choisissez votre sortie", "cs": "Trois façons de découvrir la région.", "cb": "Demander cette sortie", "cn": "Durées, prix et âge minimum à confirmer avec l'agence. Photos d'illustration créées par IA.", "act": [["Quad au lac", "Les pistes autour du lac de Lalla Takerkoust, avec l'Atlas en face."], ["Quad dans le désert d'Agafay", "Une sortie guidée sur les collines de pierre, avec une pause photo et un thé."], ["Buggy, dromadaire et dîner", "Une soirée à Agafay : buggy, dromadaire, puis dîner spectacle."]], "sh": "Votre sortie, étape par étape", "ss": "Tout se passe sur WhatsApp, sans compte à créer.", "st": [["Vous choisissez", "La sortie, la date et le nombre de personnes."], ["L'agence confirme", "Elle répond avec le prix et l'heure de rendez-vous."], ["Vous vous équipez", "Casque et explications avant le départ."], ["Vous partez", "Un guide vous accompagne sur la piste."]], "fh": "Réserver une sortie", "fs": "Votre message est préparé, il ne reste qu'à l'envoyer.", "fa": "Sortie", "fd": "Date", "fp": "Personnes", "fw": "Votre hôtel ou quartier (facultatif)", "go": "Préparer mon message", "ad": "Adresse", "te": "Téléphone", "ho": "Horaires", "pr": "Tarifs", "tbc": "À compléter avec l'agence", "map": "Voir l'itinéraire", "call": "Appeler", "wa": "Réserver", "ft": "Maquette réalisée pour présentation. Photos d'illustration créées par IA, à remplacer par celles de l'agence.", "pv": "Aperçu du message. Sur le vrai site, WhatsApp s'ouvre directement." }, "en": { "nm": "Your agency", "f1b": "Your reviews", "demo": "Website proposal, not official. Text and activities to be approved by the agency.", "h1": "Quad and buggy rides, from lake to desert.", "lead": "Starting in Lalla Takerkoust, near Marrakech. Pick your ride and book on WhatsApp.", "cta": "Book now", "cta2": "See the rides", "f1": "your rating shown here", "f2": "lakeside and Agafay trails", "f3": "from Marrakech, towards Amizmiz", "f2b": "Lake and desert", "f3b": "By road", "ch": "Choose your ride", "cs": "Three ways to see the area.", "cb": "Ask about this ride", "cn": "Durations, prices and minimum age to be confirmed with the agency. Illustration photos made with AI.", "act": [["Quad by the lake", "Trails around Lalla Takerkoust lake, facing the Atlas mountains."], ["Quad in the Agafay desert", "A guided ride over the stone hills, with a photo stop and mint tea."], ["Buggy, camel and dinner", "An evening in Agafay: buggy, camel ride, then dinner and a show."]], "sh": "Your ride, step by step", "ss": "Everything happens on WhatsApp, with no account to create.", "st": [["You choose", "The ride, the date and the number of people."], ["The agency confirms", "They reply with the price and meeting time."], ["You gear up", "Helmet and a briefing before you leave."], ["You ride", "A guide leads you along the trail."]], "fh": "Book a ride", "fs": "Your message is written for you. All you do is send it.", "fa": "Ride", "fd": "Date", "fp": "People", "fw": "Your hotel or area (optional)", "go": "Prepare my message", "ad": "Address", "te": "Phone", "ho": "Opening hours", "pr": "Prices", "tbc": "To be added with the agency", "map": "Get directions", "call": "Call", "wa": "Book now", "ft": "Mock-up for presentation. Illustration photos made with AI, to be replaced with the agency's own.", "pv": "Message preview. On the live site, WhatsApp opens directly." }, "ar": { "nm": "اسم وكالتكم", "f1b": "تقييماتكم", "demo": "مقترح موقع غير رسمي. النصوص والأنشطة تحتاج إلى موافقة الوكالة.", "h1": "كواد وبوغي بين البحيرة والصحراء.", "lead": "الانطلاق من لالة تاكركوست، قرب مراكش. اختر جولتك واحجز عبر واتساب.", "cta": "احجز الآن", "cta2": "شاهد الجولات", "f1": "يظهر تقييمكم هنا", "f2": "مسارات البحيرة وأكفاي", "f3": "من مراكش نحو أمزميز", "f2b": "بحيرة وصحراء", "f3b": "الطريق", "ch": "اختر جولتك", "cs": "ثلاث طرق لاكتشاف المنطقة.", "cb": "اطلب هذه الجولة", "cn": "المدة والأثمنة والسن الأدنى تُؤكد مع الوكالة. الصور توضيحية ومنشأة بالذكاء الاصطناعي.", "act": [["كواد حول البحيرة", "مسارات حول بحيرة لالة تاكركوست، وجبال الأطلس أمامك."], ["كواد في صحراء أكفاي", "جولة مع مرشد بين التلال الحجرية، مع وقفة للصور وكأس شاي."], ["بوغي وجمل وعشاء", "أمسية في أكفاي: بوغي، ركوب الجمل، ثم عشاء وعرض."]], "sh": "جولتك خطوة بخطوة", "ss": "كل شيء عبر واتساب، بدون إنشاء حساب.", "st": [["تختار", "الجولة والتاريخ وعدد الأشخاص."], ["الوكالة تؤكد", "تجيبك بالثمن وموعد اللقاء."], ["تتجهز", "خوذة وشرح قبل الانطلاق."], ["تنطلق", "مرشد يرافقك في المسار."]], "fh": "احجز جولة", "fs": "الرسالة مكتوبة وجاهزة، ما عليك إلا إرسالها.", "fa": "الجولة", "fd": "التاريخ", "fp": "الأشخاص", "fw": "الفندق أو الحي (اختياري)", "go": "حضّر رسالتي", "ad": "العنوان", "te": "الهاتف", "ho": "أوقات العمل", "pr": "الأثمنة", "tbc": "تُستكمل مع الوكالة", "map": "عرض الطريق", "call": "اتصل", "wa": "احجز الآن", "ft": "نموذج للعرض فقط. الصور توضيحية ومنشأة بالذكاء الاصطناعي، وتُستبدل بصور الوكالة.", "pv": "معاينة الرسالة. في الموقع الحقيقي يُفتح واتساب مباشرة." } };
+let l = "fr";
+const $ = (x) => document.getElementById(x), q = (s) => [...document.querySelectorAll(s)];
+function go() {
+  const t = L[l], k = Math.max(0, $("a").selectedIndex);
+  document.documentElement.lang = l;
+  document.documentElement.dir = l == "ar" ? "rtl" : "ltr";
+  q("[data-t]").forEach((e) => e.textContent = t[e.dataset.t]);
+  q("[data-l]").forEach((e) => e.setAttribute("aria-pressed", e.dataset.l == l));
+  q(".act").forEach((e, i) => {
+    e.querySelector("h3").textContent = t.act[i][0];
+    e.querySelector("p").textContent = t.act[i][1];
+  });
+  $("a").innerHTML = t.act.map((x) => `<option>${x[0]}</option>`).join("");
+  $("a").selectedIndex = k;
+  $("st").innerHTML = t.st.map((s, n2) => `<li><span class="n">${n2 + 1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join("");
+  $("mg").hidden = true;
+}
+const n = /* @__PURE__ */ new Date(), iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 0)}-${String(d.getDate()).padStart(2, 0)}`;
+$("d").min = iso(n);
+n.setDate(n.getDate() + 2);
+$("d").value = iso(n);
+q("[data-l]").forEach((b) => b.onclick = () => {
+  l = b.dataset.l;
+  go();
+});
+q("[data-i]").forEach((b) => b.onclick = () => {
+  $("a").selectedIndex = b.dataset.i;
+  $("mg").hidden = true;
+  $("book").scrollIntoView();
+});
+$("f").onsubmit = (e) => {
+  e.preventDefault();
+  const a = $("a").value, d = $("d").value.split("-").reverse().join("/"), p = +$("p").value, w = $("w").value.trim(), m = $("mg");
+  m.textContent = { fr: `Bonjour, je souhaite réserver : ${a}, le ${d}, pour ${p} personne${p > 1 ? "s" : ""}.${w ? " Je loge à : " + w + "." : ""} Quel est le prix, et à quelle heure ?`, en: `Hello, I would like to book: ${a}, on ${d}, for ${p} ${p > 1 ? "people" : "person"}.${w ? " I am staying at: " + w + "." : ""} What is the price, and what time?`, ar: `السلام عليكم، أريد حجز: ${a}، يوم ${d}، عدد الأشخاص: ${p}.${w ? " مكان الإقامة: " + w + "." : ""} كم الثمن ومتى الموعد؟` }[l];
+  const s = document.createElement("small");
+  s.textContent = L[l].pv;
+  m.append(s);
+  m.hidden = false;
+};
+go();
+</script></body></html>
