@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Domain Collector",
+  "version": "1.0",
+  "description": "Collects the domains shown on the ExpiredDomains.net pages you open, so you can copy them all at once.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://expireddomains.net/*", "https://*.expireddomains.net/*"],
+      "js": ["collector.js"]
+    }
+  ]
+}
