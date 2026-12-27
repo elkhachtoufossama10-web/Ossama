@@ -33,6 +33,7 @@ chatgpt claude nvidia the and for with from this that your our you are was not a
 LISTS = {"tomorrow": "dropping/tomorrow", "today": "dropping/today", "yesterday": "dropped/yesterday"}
 # lower-case entries only, so first names, surnames and places are left out
 WORDS = {w for w in get_english_words_set(["web2", "gcide"]) if w.isalpha() and w.islower()} | TRADE
+FAILED = []
 UA = {"User-Agent": "Mozilla/5.0 drop-finder"}
 
 
@@ -100,7 +101,7 @@ def in_use(domain, tlds=("net", "org", "co", "io", "ai", "co.uk", "com.au", "ca"
             if json.loads(fetch(f"https://dns.google/resolve?type=NS&name={base}.{t}", 6)).get("Answer"):
                 hits.append(t)
         except Exception:
-            pass  # no answer: do not count it as a buyer
+            FAILED.append(f"{base}.{t}")  # not counted as a buyer, but reported at the end
     return hits
 
 
@@ -147,6 +148,8 @@ def main():
     print(f"{len(rows)} open or about to drop -> {a.out}")
     for r in rows[:40]:
         print(*r)
+    if FAILED:
+        print(f"WARNING: {len(FAILED)} lookups failed, so some names may show too few extensions")
     if taken:
         print("already taken:", ", ".join(taken[:10]))
 
